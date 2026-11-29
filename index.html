@@ -74,9 +74,16 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 /* apertura */
 .hero{height:100vh;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .slides{position:absolute;inset:0}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pm);opacity:0}
 .slides img.on{opacity:1;animation:push 3.4s ease-out both}
 @keyframes push{from{transform:scale(1.09)}to{transform:scale(1)}}
+/* in verticale la foto di gruppo resta intera nella parte alta */
+@media(max-width:819px),(orientation:portrait){
+  .slides img.alto{height:auto;bottom:auto;top:50px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .slides img.alto.on{animation:none}
+  /* logo proporzionato all'altezza, per lasciare spazio alle facce */
+  .hero-in .logo{width:min(100%,40vh);width:min(100%,40svh);margin-inline:auto}
+}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 1%,rgba(0,0,0,.6) 25%,rgba(0,0,0,0) 52%);pointer-events:none}
 .hero-in{position:relative;z-index:2;padding:0 var(--pad) calc(86px + var(--sb));width:100%;max-width:720px;margin:0 auto;pointer-events:none}
 .hero-in>*{pointer-events:auto}
@@ -364,7 +371,6 @@ footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
 @media(min-width:820px){
   .grid{grid-template-columns:repeat(4,1fr);gap:8px}
   .wall{columns:3}
-  .hero .slides img{object-position:center 35%}
   .big,#artisti .in{max-width:1100px;margin-inline:auto}
   #artisti .in{max-width:1068px}
 }
@@ -373,6 +379,14 @@ footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .ticker{overflow-x:auto}
+}
+/* schermi larghi: logo e riquadri in basso, le facce restano libere */
+@media(min-width:820px) and (orientation:landscape){
+  .slides img{object-position:var(--pd)}
+  .hero-in{max-width:880px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:36px;align-content:end;align-items:center}
+  .hero-in .logo{grid-column:1;grid-row:1/span 2;width:100%}
+  .hero-in .now,.hero-in .next{grid-column:2}
+  .hero-in .now{margin-top:0}
 }
 </style>
 </head>
@@ -695,8 +709,14 @@ const ARCHIVIO = [
   { nome:"You Know The Slang", quando:"estate 2024", storia:"Le prime tee. Sul retro il disegno di @neenfale.",
     foto:[["m-ykts-retro","Le prime tee, il disegno sul retro"],["m-ykts-fronte","Le prime tee, il logo davanti"],["m-ykts-mare","Le prime tee sugli scogli"],["m-ykts-seduto","La prima tee, il logo davanti"]] }
 ];
-/* foto che scorrono in apertura: [file, punto da tenere al centro] */
-const APERTURA = [["hero-0","60% 30%"],["hero-15","40% 40%"],["hero-17","60% 50%"],["hero-32","50% 60%"]];
+/* foto che scorrono in apertura */
+const APERTURA = [
+  /* [foto verticale, punto, foto orizzontale, punto, "alto" = intera in cima su iPhone] */
+  ["ap-1","12% 25%","ap-1d","50% 28%"],
+  ["ap-2","50% 0%","ap-2d","50% 70%","alto"],
+  ["ap-3","50% 20%","ap-3d","50% 85%"],
+  ["ap-4","50% 20%","ap-4d","50% 25%"]
+];
 
 /* =====================================================================
    FUNZIONAMENTO
@@ -782,11 +802,12 @@ else if(pross){
 
 /* foto in apertura */
 const slides = $('#slides');
-slides.innerHTML = APERTURA.map(([f,pos],i) => `<img src="img/${f}.webp" alt="" style="object-position:${pos}" ${i?'loading="lazy"':'class="on" fetchpriority="high"'}>`).join('');
+slides.innerHTML = APERTURA.map(([f,pos,fd,posd,tipo],i) => `<picture><source media="(min-width:820px) and (orientation:landscape)" srcset="img/${fd}.webp"><img src="img/${f}.webp" alt="" style="--pm:${pos};--pd:${posd}" class="${[tipo||'', i?'':'on'].join(' ').trim()}" ${i?'loading="lazy"':'fetchpriority="high"'}></picture>`).join('');
+const foto = slides.querySelectorAll('img');
 let cur = 0, timer = 0, heroVisible = true;
-const next = () => { const im = slides.children; const n = (cur+1)%im.length; im[n].loading='eager'; if(!im[n].complete) return; im[cur].classList.remove('on'); im[n].classList.add('on'); cur = n; };
+const next = () => { const im = foto; const n = (cur+1)%im.length; im[n].loading='eager'; if(!im[n].complete) return; im[cur].classList.remove('on'); im[n].classList.add('on'); cur = n; };
 const auto = () => { clearInterval(timer); if(!calm && heroVisible && !document.hidden) timer = setInterval(next, 3200); };
-[...slides.children].forEach(i => i.loading='eager');
+foto.forEach(i => i.loading='eager');
 $('#inizio').addEventListener('click', e => { if(!e.target.closest('a')){ next(); auto(); } });
 new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; auto(); }).observe($('#inizio'));
 document.addEventListener('visibilitychange', auto);
