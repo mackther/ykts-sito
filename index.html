@@ -89,41 +89,67 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 .play{width:48px;height:58px;background:var(--red);display:grid;place-items:center}
 .play::after{content:"";border-left:16px solid #000;border-block:10px solid transparent;margin-left:4px}
 
+.now{margin-top:16px}
+.next{display:grid;grid-template-columns:74px minmax(0,1fr);margin-top:10px;background:var(--red);color:#000;text-align:left}
+.next[hidden]{display:none}
+.next .data{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px;border-right:2px dashed #000}
+.next .data b{font:400 40px/.95 var(--display)}
+.next .data span{font:400 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.next .info{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 14px}
+.next .info strong{font:400 22px/1.15 var(--display);text-transform:uppercase}
+.next .info span{font:700 13.5px/1.3 var(--body)}
+
 /* uscite */
 #uscite{padding:44px 0 56px}
-.album{padding:20px var(--pad) 0;max-width:720px}
-.sleeve{display:block;position:relative;width:80%;max-width:420px;aspect-ratio:1}
-.sleeve img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;box-shadow:10px 0 24px rgba(0,0,0,.65)}
-.peek{position:absolute;z-index:1;top:3%;right:-22%;width:94%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000 0 1.5%,var(--orange) 1.8% 17%,transparent 17.3%),repeating-radial-gradient(circle,#0b0b0b 0 1px,#222 2px 3px)}
-.peek::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 30deg,rgba(255,255,255,.2) 55deg,transparent 85deg 210deg,rgba(255,255,255,.14) 235deg,transparent 265deg)}
-.album h3{font:400 clamp(46px,14vw,92px)/1 var(--display);text-transform:uppercase;margin-top:18px}
-.album p{font-size:15px;color:#bbb;margin:2px 0 14px}
+.vetrina{display:grid;gap:14px;max-width:1100px;margin:22px auto 0;padding:0 var(--pad)}
+.vetrina.aperta{align-items:start}
+.vetrina>div{display:flex;min-width:0}
+.feat{display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:12px 12px 16px;color:#000}
+.feat>.copertina{display:block;aspect-ratio:1;width:100%;overflow:hidden;background:#111}
+.feat>.copertina img{width:100%;height:100%;object-fit:cover}
+.feat h3{font:400 clamp(44px,12.4vw,70px)/1.1 var(--display);text-transform:uppercase;overflow-wrap:anywhere;padding:10px 4px 0}
+.feat .chi{font:800 16px/1.3 var(--body);padding:4px 4px 0}
+.feat .da{font-size:14px;padding:2px 4px 0}
+.feat .actions{margin-top:auto;padding:16px 4px 0}
+.feat .btn{background:#000;color:#fff;border-color:#000}
+.feat .btn.line{background:transparent;color:#000}
+.feat.focus{background:var(--orange)}
+.feat.lp{background:var(--paper)}
+.tracks{list-style:none;margin:14px 4px 0;counter-reset:t;border-top:2px solid #000}
+.tracks li{counter-increment:t;display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid #bbb}
+.tracks li::before{content:counter(t);font:400 18px/1.2 var(--display);color:var(--red)}
+.tracks time{color:#555;font-variant-numeric:tabular-nums}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.tracks{list-style:none;margin-top:14px;counter-reset:t;border-top:2px solid #fff}
-.tracks li{counter-increment:t;display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid #333}
-.tracks li::before{content:counter(t);font:400 18px/1.2 var(--display);color:var(--orange)}
-.tracks time{color:#999;font-variant-numeric:tabular-nums}
+@media(min-width:760px){.vetrina{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat{max-width:none}.feat h3{font-size:clamp(40px,5vw,64px)}}
+
+/* tutta la musica */
+.musica{max-width:1100px;margin:44px auto 0;padding:0 var(--pad)}
+.musica .script.sub{padding:0}
+.filtri{display:flex;gap:8px;flex-wrap:wrap}
+.filtri button{min-height:44px;padding:0 14px;border:2px solid #555;font:400 15px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.filtri button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.anno h4{font:400 40px/1 var(--display);border-top:2px solid #fff;margin-top:24px;padding:10px 0 12px}
+.dischi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
+.dischi .rel{width:auto;max-width:none;min-width:0}
+.dischi .rel strong{font-size:14px;line-height:1.25;margin-top:6px;overflow-wrap:anywhere}
+.dischi .rel span{font-size:11.5px;line-height:1.35}
+.dischi .rel .dove{color:#fff;margin-top:2px}
+.dischi .typo{font-size:clamp(18px,5.4vw,30px)}
+.musica>.btn{margin-top:26px;width:100%;max-width:420px}
+@media(min-width:700px){.dischi{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px}.dischi .rel strong{font-size:17px}.dischi .rel span{font-size:13px}}
+@media(min-width:1000px){.dischi{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(hover:hover){.dischi .rel .cover{transition:opacity .15s}.dischi .rel:hover .cover{opacity:.72}.dischi .rel:hover strong{color:var(--orange)}}
 .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 6px;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
-.crate{margin-top:40px}
+.script.sub{font-size:clamp(30px,9vw,44px);line-height:1.25;color:#fff;padding:0 var(--pad);margin-bottom:18px;transform:rotate(-2deg);transform-origin:left center}
 .rel{flex:none;width:44vw;max-width:210px;scroll-snap-align:start}
 .cover{aspect-ratio:1;width:100%;object-fit:cover;background:#161616}
 .typo{display:flex;align-items:flex-end;padding:10px;font:400 clamp(24px,7.4vw,34px)/1 var(--display);text-transform:uppercase;color:#000;background:var(--c,var(--red));overflow:hidden;overflow-wrap:anywhere}
 .rel strong{display:block;font:400 19px/1.15 var(--display);text-transform:uppercase;margin-top:8px}
 .rel span{display:block;font-size:13px;color:#aaa}
 
-/* in primo piano */
-.focus{display:block;margin:20px var(--pad) 22px;max-width:520px;background:var(--orange);color:#000;padding:10px 10px 14px}
-.focus img{width:100%;aspect-ratio:1;object-fit:cover}
-.focus .testo{display:block;padding:6px 4px 0}
-.focus h3{font:400 clamp(44px,13.6vw,76px)/1.14 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
-.focus p{font:800 16px/1.3 var(--body);margin-top:4px}
-.focus .testo>span{display:block;font-size:14px}
-.focus .testo>.btn{display:inline-flex;margin-top:14px;background:#000;color:#fff;border-color:#000;font-size:18px}
-@media(min-width:660px){.focus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;max-width:720px;padding:12px;align-items:end}}
-
 /* live: linea del tempo */
-#live{padding:6px var(--pad) 74px;background:#000}
+#live{padding:52px var(--pad) 74px;background:#000}
 #live .big{padding:0}
 .linea{list-style:none;max-width:620px;margin-top:22px}
 .linea li{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 30px;padding-bottom:28px}
@@ -144,11 +170,18 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 .linea figure{margin-top:10px}
 .linea figure img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%}
 .linea figcaption{font-size:11px;color:#8a8a8a;margin-top:4px}
+.linea .galleria{grid-column:2;margin:12px calc(-1 * var(--pad)) 0 0;padding:0 var(--pad) 0 0;gap:6px;scroll-padding:0;min-width:0}
+.linea .gcredito{grid-column:2;font-size:11px;color:#8a8a8a;margin-top:4px}
+.galleria button{flex:0 0 auto;scroll-snap-align:start;height:180px;background:#111}
+.galleria button.v{width:128px}
+.galleria button.h{width:256px}
+.galleria img{width:100%;height:100%;object-fit:cover}
 .linea li.oggi{display:flex;align-items:center;gap:10px;padding:2px 0 30px}
 .linea li.oggi::after{display:none}
 .linea li.oggi::before{border-left-color:var(--red)}
 .linea li.oggi strong{position:relative;z-index:1;display:block;width:100%;background:var(--red);color:#000;font:400 22px/1 var(--display);text-transform:uppercase;padding:9px 12px;transform:rotate(-1.5deg)}
 .booking{margin-top:34px}
+.linea:not(.tutti) li.extra{display:none}
 
 /* merch */
 .paper{--bg:var(--paper);background:var(--paper);color:#000}
@@ -160,7 +193,7 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 .soon-wrap{position:relative;margin:34px 0 46px}
 .soon-wrap .soon{margin:0}
 .soon h3{position:relative;font:400 clamp(58px,19vw,150px)/.98 var(--display);text-transform:uppercase}
-.soon p{position:relative;font:400 clamp(30px,9vw,54px)/1.1 var(--hand);transform:rotate(-3deg);margin-top:4px}
+.soon p{position:relative;font:400 clamp(30px,9vw,54px)/1.1 var(--hand);transform:rotate(-3deg);transform-origin:left center;margin-top:4px;padding-bottom:10px}
 .soon h3,.soon p{max-width:1100px;margin-inline:auto}
 .soon .q{position:absolute;right:0;top:50%;translate:0 -50%;font:400 clamp(220px,66vw,420px)/1 var(--hand);color:rgba(0,0,0,.22);transform:rotate(10deg)}
 .drop{margin-bottom:46px}
@@ -187,6 +220,7 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 /* radio */
 #radio{--side:var(--orange);--bg:#000;background:var(--side);color:#000;padding:48px 0 54px;text-align:center;transition:background-color .5s}
 #radio.b{--side:var(--teal)}
+#radio.c{--side:var(--red)}
 #radio .big{text-align:left}
 .deck{position:relative;width:min(94vw,470px);aspect-ratio:1;margin:6px auto 4px;user-select:none;-webkit-user-select:none}
 .platter{position:absolute;left:1.5%;top:5.5%;width:89%;aspect-ratio:1;border-radius:50%;background:#2a2a2a;box-shadow:0 18px 38px rgba(0,0,0,.45)}
@@ -205,9 +239,11 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 .arm g{transform-origin:91px 11px;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
 .deck.on .arm g{transform:rotate(19deg)}
 .hint{font:400 24px/1 var(--hand);transform:rotate(-2deg)}
+.attesa{font:400 clamp(28px,8.5vw,40px)/1.2 var(--hand);transform:rotate(-2deg)}
 .sides{display:flex;margin:18px var(--pad) 0;border:2px solid #000;max-width:520px}
-.sides button{flex:1;min-width:0;min-height:50px;font:400 18px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;padding:0 6px}
-.sides button b{font-weight:400;opacity:.55;margin-right:7px}
+.sides button{flex:1;min-width:0;min-height:56px;font:400 clamp(14px,4.2vw,18px)/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;padding:6px 4px}
+.sides button+button{border-left:2px solid #000}
+.sides button b{display:block;font-weight:400;opacity:.55;margin-bottom:2px}
 .sides button[aria-pressed=true]{background:#000;color:#fff}
 .sideinfo{font-weight:700;margin:14px var(--pad) 14px;min-height:21px}
 @media(min-width:560px){.sides{margin-inline:auto}}
@@ -215,22 +251,32 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 /* artisti */
 #artisti{padding:52px var(--pad) 54px;background:#000}
 #artisti .in{max-width:760px;margin:0 auto}
-.script{font:400 clamp(40px,12vw,66px)/1 var(--hand);color:var(--red);transform:rotate(-3deg);margin-bottom:8px}
+.script{font:400 clamp(40px,12vw,66px)/1 var(--hand);color:var(--red);transform:rotate(-3deg);transform-origin:left center;margin-bottom:8px}
+#foto .script{transform-origin:center}
 .lineup{list-style:none}
 .name{display:block;width:100%;text-align:left;font-family:var(--display);text-transform:uppercase;line-height:1.04;font-size:70px;transition:color .15s}
 .name span{display:inline-block;white-space:nowrap}
 .name{scroll-margin-top:calc(var(--bar) + var(--st) + 10px)}
 .name[aria-expanded=true]{color:var(--red)}
 .lineup li{border-bottom:2px solid #fff;padding:6px 0 4px}
-.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;margin-top:6px}
-.prod .name{border-bottom:2px solid var(--red);overflow:hidden}
+.prod{display:grid;grid-template-columns:minmax(0,1fr)}
+.cella{display:flex;flex-direction:column;border-top:2px solid var(--red);padding:8px 0 14px;min-width:0}
+.cella .name{overflow:hidden}
+.cella small{display:block;font-size:13px;line-height:1.45;color:#aaa;margin-top:4px}
+.panel .nota{font-size:13px;line-height:1.45;max-width:60ch;margin:8px 0 12px;color:#c9c9c9}
 .panel{padding:10px 0 14px;grid-column:1/-1;min-width:0}
 .panel .rail{padding:0;scroll-padding:0;margin-bottom:12px}
 .panel .rel{width:34vw;max-width:160px}
 .panel .typo{font-size:clamp(18px,5.6vw,26px)}
 .panel .rel strong{font-size:16px;color:#fff}
 .panel .btn{min-height:42px;font-size:15px;padding:0 15px;color:#fff;background:transparent}
-.script.p{margin-top:30px;color:#fff;font-size:clamp(32px,10vw,50px)}
+.tocca{font-size:13px;color:#aaa;margin:14px 0 6px}
+.script.p{margin:46px 0 34px;line-height:1.25;color:#fff;font-size:clamp(32px,10vw,50px)}
+@media(min-width:760px){
+  .prod{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .cella{order:1}
+  .prod .panel{order:2;border-top:2px solid #fff;margin-top:4px;padding-top:14px}
+}
 
 /* cypher */
 #cypher{padding:46px 0 56px;--tear:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27420%27%20height%3D%2716%27%20viewBox%3D%270%200%20420%2016%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23efeee8%27%20d%3D%27M0%2016L0%208.0L6%208.2L10%206.9L18%201.6L28%201.4L37%201.8L42%205.7L55%202.4L61%207.9L76%207.3L84%2011.7L89%2010.4L96%202.6L101%204.4L114%203.0L125%208.0L133%207.0L137%201.7L144%208.5L152%204.5L163%206.0L170%209.7L182%203.7L192%206.8L206%209.0L213%2011.8L218%205.6L230%202.7L240%201.4L251%209.4L261%2010.6L269%208.6L279%207.4L288%2010.2L303%206.2L314%201.7L326%208.1L341%2010.0L348%205.2L359%201.2L368%202.8L374%201.6L386%202.4L393%205.3L406%201.9L415%207.0L420%208.0L420%2016Z%27/%3E%3C/svg%3E");overflow:visible}
@@ -248,25 +294,45 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + var(--st))}
 .cal li.next b,.cal li.next span{color:#000}
 .cal li.past{opacity:.35}
 .cal li.past strong{text-decoration:line-through}
-.posters{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:26px var(--pad) 34px}
-.posters button{width:54%;max-width:330px;box-shadow:0 10px 26px rgba(0,0,0,.35);background:#fff;padding:5px}
-.posters button:first-child{transform:rotate(-5deg);margin-right:-5%}
-.posters button:last-child{transform:rotate(4.5deg);margin-top:46px}
-.posters img{width:100%}
 .when{background:#000;color:#fff;transform:rotate(-2deg) scale(1.04);padding:14px var(--pad) 16px;text-align:center}
 .when strong{display:block;font:400 clamp(44px,13.5vw,100px)/1.05 var(--display);text-transform:uppercase}
 .when span{font:400 clamp(28px,8.5vw,48px)/1.1 var(--hand);color:#ff7a70}
-.wall{columns:2;column-gap:8px;padding:36px 8px 6px;max-width:1100px;margin:0 auto}
-.wall button{display:block;width:100%;break-inside:avoid;margin-bottom:8px;position:relative}
-.wall img{width:100%;aspect-ratio:var(--r,3/4);object-fit:cover}
-.wall button:nth-child(3n+1){transform:rotate(-1.2deg)}
-.wall button:nth-child(4n+2){transform:rotate(1.1deg)}
-.wall button:nth-child(3n+1)::after{content:"";position:absolute;top:-6px;left:34%;width:32%;height:17px;background:rgba(232,51,42,.82);transform:rotate(-3deg)}
-.cyp-end{text-align:center;padding:22px var(--pad) 0}
-.cyp-end p{font-size:12.5px;margin-top:14px;color:#333}
+.cyp-end{text-align:center;padding:26px var(--pad) 0}
+
+/* archivio merch */
+.archivio{margin-top:10px}
+.archivio>.script.sub{color:#000;max-width:1100px;margin:0 auto 22px}
+.voce{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1100px;margin:0 auto 40px}
+.voce-testo{padding:12px var(--pad) 0;border-top:2px solid #000;margin:0 var(--pad);padding-inline:0}
+.voce h4{font:400 clamp(34px,10vw,50px)/1.1 var(--display);text-transform:uppercase}
+.voce .quando,.archivio .drop-head .quando{font:400 26px/1.2 var(--hand);color:var(--red);margin-top:2px}
+.archivio .drop-head{align-items:flex-end;border-top:2px solid #000;padding:12px 0 16px;margin:0 var(--pad)}
+.archivio .drop-head h3{color:#000;font-size:clamp(34px,10vw,50px);line-height:1.1}
+.archivio .drop{margin-bottom:40px}
+@media(min-width:820px){.drop-head,.drop .grid,.archivio .voce{width:calc(100% - 2 * var(--pad));max-width:1068px;margin-inline:auto}#drops .drop-head,.archivio .drop-head,.archivio .voce{padding-inline:0}.archivio .drop-head{margin-inline:auto}}
+.voce p.storia{font-size:14px;max-width:38ch;margin-top:8px}
+.voce .rail button{flex:0 0 auto;scroll-snap-align:start;width:min(62vw,270px);aspect-ratio:4/5;background:#ddd}
+.voce .rail img{width:100%;height:100%;object-fit:cover}
+@media(min-width:820px){
+  .voce{grid-template-columns:260px minmax(0,1fr);gap:22px;padding:0 var(--pad)}
+  .voce-testo{margin:0}
+  .voce .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
+  .voce .rail button{width:100%}
+}
+@media(min-width:1040px){.voce .rail{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:820px){.voce.tre .rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* foto del collettivo */
+#foto{padding:30px 0 0}
+#foto h2{text-align:center}
+.wall{columns:2;column-gap:6px;padding:18px 6px 0;max-width:1100px;margin:0 auto}
+.wall button{display:block;width:100%;break-inside:avoid;margin-bottom:6px}
+.wall img{width:100%;height:auto}
+.credito{text-align:center;font-size:12.5px;color:#8d8d8d;padding:10px var(--pad) 0}
 
 /* chiusura */
 footer{padding:62px var(--pad) calc(110px + var(--sb));text-align:center}
+footer .btn+.btn{margin-left:8px}
 footer .art{width:min(82vw,480px);margin:0 auto 26px}
 footer .mail{display:block;margin-top:20px;font:400 clamp(30px,9vw,52px)/1.1 var(--display);text-transform:uppercase;user-select:all;-webkit-user-select:all}
 footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
@@ -297,9 +363,10 @@ footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
 
 @media(min-width:820px){
   .grid{grid-template-columns:repeat(4,1fr);gap:8px}
-  .wall{columns:4}
+  .wall{columns:3}
   .hero .slides img{object-position:center 35%}
-  .big,#artisti .in,.album,.crate{max-width:1100px;margin-inline:auto}
+  .big,#artisti .in{max-width:1100px;margin-inline:auto}
+  #artisti .in{max-width:1068px}
 }
 @media(max-height:700px) and (max-width:600px){#radio{padding-top:26px}#radio .big{font-size:64px}.deck{width:min(76vw,360px)}.sides{margin-top:12px}.sideinfo{margin-block:10px}}
 @media(prefers-reduced-motion:reduce){
@@ -357,20 +424,34 @@ footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
   <div class="hero-in">
     <svg class="logo" role="img" aria-label="YKTS"><use href="#ykts-logo"/></svg>
     <a class="now" id="now" target="_blank" rel="noopener"></a>
+    <a class="next" id="next" hidden></a>
   </div>
 </section>
 
 <section id="uscite">
   <h2 class="big">Uscite</h2>
-  <div id="focus"></div>
-  <div class="album" id="album"></div>
-  <div class="crate"><div class="rail" id="crate" tabindex="0" aria-label="Tutte le uscite"></div></div>
+  <div class="vetrina" id="vetrina"><div id="focus"></div><div id="album"></div></div>
+  <div class="musica">
+    <h3 class="script sub">tutta la musica</h3>
+    <div class="filtri" id="filtri" role="group" aria-label="Filtra per artista"></div>
+    <div id="dischi"></div>
+    <button type="button" class="btn line" id="piu" aria-controls="dischi" hidden></button>
+  </div>
+</section>
+
+<section id="cypher" class="paper torn">
+  <h2 class="big">Geeno<br>Cypher</h2>
+  <div class="when"><strong id="quando"></strong><span id="dove"></span></div>
+  <div class="cal" id="cal"></div>
+  <div class="cyp-end">
+    <a class="btn ink" href="https://www.instagram.com/ykts_sistema/" target="_blank" rel="noopener">Segui su Instagram</a>
+  </div>
 </section>
 
 <section id="live">
   <h2 class="big">Live</h2>
   <ol class="linea" id="linea"></ol>
-  <a class="btn line booking" href="mailto:booking@ykts.it">Booking</a>
+  <div class="actions booking"><button type="button" class="btn line" id="tutti" aria-controls="linea" hidden></button><a class="btn booking-link">Booking</a></div>
 </section>
 
 <section id="merch" class="paper torn">
@@ -381,9 +462,23 @@ footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
     <p>GeenoCypher</p>
   </div></div>
   <div id="drops"></div>
+  <div class="archivio">
+    <h3 class="script sub">l’archivio</h3>
+    <div id="archivio"></div>
+  </div>
   <div class="buy">
     <p>si prende solo dal vivo</p>
-    <a class="btn ink" href="https://www.instagram.com/ykts_sistema/" target="_blank" rel="noopener">Chiedi cosa è rimasto</a>
+    <a class="btn ink" href="https://ig.me/m/ykts_sistema" target="_blank" rel="noopener">Scrivici per le taglie</a>
+  </div>
+</section>
+
+<section id="artisti">
+  <div class="in">
+    <h2 class="script">artisti</h2>
+    <p class="tocca">tocca un nome per ascoltare</p>
+    <ul class="lineup" id="lineup"></ul>
+    <h3 class="script p">produzioni</h3>
+    <div class="prod" id="prod"></div>
   </div>
 </section>
 
@@ -420,37 +515,23 @@ footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
   <div id="sidecta"></div>
 </section>
 
-<section id="artisti">
-  <div class="in">
-    <h2 class="script">artisti</h2>
-    <ul class="lineup" id="lineup"></ul>
-    <h3 class="script p">produzioni</h3>
-    <div class="prod" id="prod"></div>
-  </div>
-</section>
-
-<section id="cypher" class="paper torn">
-  <h2 class="big">Geeno<br>Cypher</h2>
-  <div class="when"><strong id="quando"></strong><span id="dove"></span></div>
-  <div class="cal" id="cal"></div>
-  <div class="posters" id="posters"></div>
+<section id="foto">
+  <h2 class="script">il collettivo</h2>
   <div class="wall" id="wall"></div>
-  <div class="cyp-end">
-    <a class="btn ink" href="https://www.instagram.com/ykts_sistema/" target="_blank" rel="noopener">Segui il cypher</a>
-    <p>Foto: Mauro Di Bari, MacroLab Productions e archivio YKTS</p>
-  </div>
+  <p class="credito">Foto: Mauro Di Bari, MacroLab Productions e archivio YKTS</p>
 </section>
 </main>
 
 <footer>
-  <img class="art" src="img/art-eagles.webp" alt="Real Eagles" loading="lazy">
+  <img class="art" src="img/art-eagles.webp" alt="Grafica del drop YKTS" loading="lazy">
   <a class="btn" href="https://www.instagram.com/ykts_sistema/" target="_blank" rel="noopener">Instagram</a>
-  <span class="mail">booking@ykts.it</span>
+  <a class="btn line booking-link">Booking</a>
+  <span class="mail" id="mail" hidden></span>
   <small>YKTS Sistema, Fasano</small>
 </footer>
 
 <nav class="tabs" aria-label="Sezioni">
-  <a href="#uscite">Uscite</a><a href="#live">Live</a><a href="#merch">Merch</a><a href="#radio">Radio</a><a href="#artisti">Artisti</a><a href="#cypher">Cypher</a>
+  <a href="#uscite">Uscite</a><a href="#cypher">Cypher</a><a href="#live">Live</a><a href="#merch">Merch</a><a href="#artisti">Artisti</a><a href="#radio">Radio</a>
 </nav>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Foto a tutto schermo" hidden>
@@ -465,40 +546,56 @@ footer small{display:block;margin-top:22px;color:#8d8d8d;font-size:12.5px}
    ===================================================================== */
 
 /* Link Spotify: incolla l'indirizzo della playlist tra le virgolette */
+const PLAYLIST_JNESS = "https://open.spotify.com/playlist/3frRH5JXYEM81qAYekFD7Y";
 const RADIO = [
-  { lato:"A", nome:"Nuove leve",   testo:"Emergenti italiani, noi compresi.",  url:"" },
-  { lato:"B", nome:"Buon ascolto", testo:"Il nuovo da Italia, USA e mondo.",   url:"" }
+  { lato:"A", nome:"This is Jness", testo:"I brani di Jness in un’unica playlist.", url:PLAYLIST_JNESS },
+  { lato:"B", nome:"Nuove leve",    testo:"Emergenti italiani, noi compresi.",      url:"" },
+  { lato:"C", nome:"Buon ascolto",  testo:"Il nuovo da Italia, USA e mondo.",       url:"" }
 ];
 
 const ALBUM = {
-  titolo:"Terra Amara", artista:"Jness", anno:"2026", cover:"terra-amara",
+  titolo:"Terra Amara", artista:"Jness", tipo:"Album", anno:"2026", cover:"terra-amara",
   url:"https://open.spotify.com/intl-it/album/4Ge1lB25cKnkruiCWQ1hkX",
   tracce:[["Cartine e Malesangue","3:37"],["Trattoria","1:30"],["Rimessa Style","2:51"],["Terra Amara","2:28"],["Dalle Wagliò, feat. Demos One","3:01"],["Pecc’ BlaBla","2:00"],["M n’aggia scé","2:09"]]
 };
 
 /* Dalla più recente. La prima compare in apertura e nella striscia in alto.
-   [titolo, chi (sigle), mese, immagine in img/r-….webp oppure "", codice del post Instagram] */
+   [titolo, chi (sigle), mese e anno, immagine in img/r-….webp oppure "", codice del post Instagram, link per ascoltare]
+   Se il link per ascoltare manca, si apre il post Instagram. */
+const SP = id => `https://open.spotify.com/intl-it/album/${id}`;
+const YT = id => `https://www.youtube.com/watch?v=${id}`;
+const PL = id => `https://www.youtube.com/playlist?list=${id}`;
 const USCITE = [
-  ["Cammino (passi)",        ["klefyl"],         "nov 2026","cammino",      "DgC3QMeBc7E"],
-  ["Pecc’ BlaBla",           ["jness"],          "ott 2026","pecc",         "DfFENhUT75p"],
-  ["D è il nome",            ["demos"],          "ott 2026","d-nome",       "DeeVV9Qh7l3"],
+  ["Cammino (passi)",        ["klefyl"],         "nov 2026","cammino",      "DgC3QMeBc7E", YT("suvm0-bA5aY")],
+  ["Pecc’ BlaBla",           ["jness"],          "ott 2026","pecc",         "DfFENhUT75p", YT("YAVmYz-UAE0")],
+  ["Yes Broder",             ["demos"],          "ott 2026","d-nome",       "DeeVV9Qh7l3", YT("W9H_Wa830c8")],
+  ["2 Settembre",            ["klefyl","demos"], "ott 2026","settembre-uff","DcyuXzxNoC2", SP("1mzMcanEzBdwfA8DKVzRk4")],
   ["Cartoncino",             ["lello"],          "ott 2026","cartoncino",   "DeJhQkRhZRQ"],
-  ["Sind",                   ["demos"],          "set 2026","sind",         "Dd6SNoRhiTZ"],
-  ["2 Settembre",            ["klefyl","demos"], "set 2026","",             "DcyuXzxNoC2"],
-  ["La nascita di Venere",   ["klefyl"],         "giu 2026","venere",       "DZNRuG0oy9h"],
+  ["Sind",                   ["demos"],          "set 2026","sind",         "Dd6SNoRhiTZ", YT("xqe4IWcFGQE")],
+  ["Terra Amara",            ["jness"],          "lug 2026","@terra-amara", "",            SP("4Ge1lB25cKnkruiCWQ1hkX")],
+  ["Fratellì",               ["jness","ghost"],  "giu 2026","fratelli-uff", "DZZm9w_jG3k", SP("5iVYM1wT7Fsvv4TCU08gN2")],
+  ["La nascita di Venere",   ["klefyl"],         "giu 2026","venere-uff",   "DZNRuG0oy9h", SP("4Mp6h8x5C2QCCkhlTOhos1")],
   ["Persona X",              ["jness"],          "mag 2026","persona-x",    "DYmScoIsj9q"],
   ["24H",                    ["klefyl"],         "mag 2026","h24",          "DYchYB0Myku"],
   ["Occhi aperti",           ["jness"],          "mag 2026","occhi-aperti", "DYCWMjbxBFl"],
-  ["Av Arrvè",               ["jness"],          "apr 2026","av-arrve",     "DWoOZm7xv26"],
+  ["Av Arrvè",               ["jness"],          "mar 2026","avarrve-uff",  "DWoOZm7xv26", SP("0Czuk1QPHuRpjfbDgB1cfN")],
   ["War Zone RMX",           ["demos"],          "mar 2026","warzone",      "DWJvmqgDCea"],
-  ["Figli delle sbandate",   ["klefyl"],         "ott 2025","sbandate",     "DQZoY1kCJm8"],
-  ["Da Heartbreaka",         ["jness"],          "ott 2025","heartbreaka",  "DP3qKt5CCVx"],
+  ["CONTAINER",              ["jness"],          "gen 2026","container",    "",            SP("134CWUXkWMRzPCQEZUACVl")],
+  ["Figli delle sbandate",   ["klefyl"],         "ott 2025","sbandate",     "DQZoY1kCJm8", YT("uAKJx_R9U5c")],
+  ["Da Heartbreaka",         ["jness"],          "ott 2025","heartbreaka",  "DP3qKt5CCVx", YT("-7aIOyXHQy0")],
   ["Secret Punch freestyle", ["demos"],          "set 2025","secret-punch", "DOa7a1yDCnt"],
-  ["Minivan",                ["jness"],          "mag 2025","",             "DJ1Zj1DI2Y5"],
-  ["Ragazzi in crisi",       ["jness"],          "apr 2025","",             "DH5ywucqHJz"]
+  ["Il Protettore Challenge", ["lello"],         "ago 2025","protettore",   "DN-nEWoiHxY"],
+  ["Piranha",                ["jness"],          "ago 2025","piranha",      "",            SP("7cxKMpssPoqKQ4dkyWCn18")],
+  ["Minivan",                ["jness"],          "mag 2025","minivan",      "DJ1Zj1DI2Y5", SP("7pNjOWtrU3Tn8xxrf7jifm")],
+  ["Ragazzi in crisi",       ["jness"],          "apr 2025","ragazzi",      "DH5ywucqHJz", PL("PLZeSreuQe-YSqymvsLU6bbW9ssqW_RWk6")],
+  ["Eyes Are Blind",         ["jness"],          "nov 2024","eyes",         "",            SP("4VLWEAELykt2lSGj42GJDn")],
+  ["Ragnatele",              ["jness"],          "ott 2024","ragnatele",    "",            SP("6zIpV0XJJesMkPJPEvZRKE")],
+  ["Two Step",               ["jness"],          "set 2024","twostep",      "",            SP("2KUVes3puTGeI4ROsUuj9F")],
+  ["JUMP",                   ["jness"],          "ago 2024","jump",         "",            SP("6rLl1xhClrUyOKcUFvUlXW")],
+  ["Buio",                   ["jness"],          "giu 2024","buio",         "",            SP("7vgkK4JciZbfNUwyvvtgwH")],
+  ["4 Cose",                 ["jness"],          "mag 2024","quattrocose",  "",            SP("5HW6BSxxewSJH7sOJ4hTQZ")],
+  ["Doppia Luna Mixtape",    ["jness"],          "2023",    "doppia-luna",  "",            PL("PLZeSreuQe-YSfiPKJyESpqz8q8Ot1xMWs")]
 ];
-
-const PLAYLIST_JNESS = "https://open.spotify.com/playlist/3frRH5JXYEM81qAYekFD7Y";
 
 /* GEENOCYPHER: si annunciano 5 edizioni alla volta.
    annunciato:false mostra solo la data della prima; con true compaiono tutte.
@@ -525,28 +622,40 @@ const FOCUS = {
 /* LIVE: data come anno-mese-giorno. Il sito divide da solo passati e futuri.
    top:true = live in evidenza. Le date del GeenoCypher arrivano dal blocco CYPHER. */
 const LIVE = [
-  { data:"2026-02-19", nome:"YKTS Live Show",     dove:"LOGG, Cisternino",        ig:"DUspznXirny" },
-  { data:"2026-03-20", nome:"Hip Hop in Town",    dove:"Kambusa, Monopoli",       ig:"DWPLExzChPs", top:true, foto:"live-kambusa", credito:"Mauro Di Bari" },
-  { data:"2026-05-09", nome:"YKTS Live",          dove:"Villa Comunale, Fasano",  ig:"DX1QhNmiquc", nota:"Con Fasano Antirazzista, per Prove di Volo" },
-  { data:"2026-05-23", nome:"Art in Progress",    dove:"Putignano",               ig:"DX9FQpgKaWt" },
-  { data:"2026-05-25", nome:"Giornata dell’Arte", dove:"Monopoli",                ig:"DX9FQpgKaWt" },
-  { data:"2026-07-30", nome:"Un anno di GeenoCypher", dove:"Palazzetto dello Sport, Fasano", ig:"DbqE6vdqCDq", top:true, foto:"hero-0", credito:"Mauro Di Bari" },
+  { data:"2026-02-19", nome:"YKTS Live Show",     dove:"LOGG, Cisternino",        ig:"DUspznXirny",
+    galleria:[["crew-logg","Al microfono durante lo YKTS Live Show","v"]] },
+  { data:"2026-03-20", nome:"Hip Hop in Town",    dove:"Kambusa, Monopoli",       ig:"DWPLExzChPs", top:true,
+    galleria:[["ev-kambusa-1","Kambusa, Monopoli, foto 1","v"],["ev-kambusa-2","Kambusa, Monopoli, foto 2","v"],["ev-kambusa-3","Kambusa, Monopoli, foto 3","h"],["ev-kambusa-4","Kambusa, Monopoli, foto 4","v"],["ev-kambusa-5","Kambusa, Monopoli, foto 5","h"],["ev-kambusa-6","Kambusa, Monopoli, foto 6","h"],["live-kambusa","Kambusa, Monopoli. Foto di Mauro Di Bari","v"]] },
+  { data:"2026-05-09", nome:"YKTS Live",          dove:"Villa Comunale, Fasano",  ig:"DX1QhNmiquc", nota:"Con Fasano Antirazzista, per Prove di Volo",
+    galleria:[["ev-villa-1","Villa Comunale, Fasano, foto 1","h"],["ev-villa-2","Villa Comunale, Fasano, foto 2","h"],["ev-villa-3","Villa Comunale, Fasano, foto 3","h"],["ev-villa-4","Villa Comunale, Fasano, foto 4","v"],["ev-villa-5","Villa Comunale, Fasano, foto 5","v"],["ev-villa-6","Villa Comunale, Fasano, foto 6","v"]] },
+  { data:"2026-05-23", nome:"Art in Progress",    dove:"Putignano",               ig:"DX9FQpgKaWt",
+    galleria:[["ev-putignano-1","Art in Progress, Putignano, foto 1","h"],["ev-putignano-2","Art in Progress, Putignano, foto 2","h"],["ev-putignano-3","Art in Progress, Putignano, foto 3","h"],["ev-putignano-4","Art in Progress, Putignano, foto 4","h"],["ev-putignano-5","Art in Progress, Putignano, foto 5","h"]] },
+  { data:"2026-05-25", nome:"Giornata dell’Arte", dove:"Monopoli",                ig:"DX9FQpgKaWt",
+    galleria:[["ev-monopoli-1","Giornata dell’Arte, Monopoli, foto 1","h"],["ev-monopoli-2","Giornata dell’Arte, Monopoli, foto 2","v"],["ev-monopoli-3","Giornata dell’Arte, Monopoli, foto 3","h"],["ev-monopoli-4","Giornata dell’Arte, Monopoli, foto 4","v"],["ev-monopoli-5","Giornata dell’Arte, Monopoli, foto 5","v"],["ev-monopoli-6","Giornata dell’Arte, Monopoli, foto 6","v"]] },
+  { data:"2026-07-30", nome:"Un anno di GeenoCypher", dove:"Palazzetto dello Sport, Fasano", ig:"DbqE6vdqCDq", top:true, credito:"Mauro Di Bari",
+    galleria:[["anno-1","Un anno di GeenoCypher: al microfono davanti al pubblico","v"],["anno-2","Un anno di GeenoCypher: mani alzate tra il pubblico","v"],["anno-3","Un anno di GeenoCypher: il cerchio intorno al microfono","v"],["anno-4","Un anno di GeenoCypher: in consolle","v"]] },
   { data:"2027-01-04", nome:"YKTS Live",          dove:"Kambusa, Monopoli",       ig:"" }
 ];
 
+/* CONTATTI: BOOKING_MAIL vuota = il booking apre i messaggi di Instagram.
+   Scrivi l'indirizzo solo dopo aver controllato che la casella riceva. */
+const DM = "https://ig.me/m/ykts_sistema";
+const BOOKING_MAIL = "";
+
 const IGP = u => `https://www.instagram.com/${u}/`;
 const ARTISTI = {
-  jness:  { nome:"Jness",     link:[["Instagram",IGP("jness.ykts")],["Spotify","https://open.spotify.com/intl-it/artist/74J5cSFTDa8E4sgVwgbf77"],["Tutti i link","https://linktr.ee/Jness.3eye"]] },
-  demos:  { nome:"Demos One", link:[["Instagram",IGP("demos_ykts")],["Spotify","https://open.spotify.com/intl-it/artist/2HMP2duPmWP2PTuoUwvVT4"]] },
-  klefyl: { nome:"Klefyl",    link:[["Instagram",IGP("klefyl")],["YouTube","https://www.youtube.com/@klefyl"],["Tutti i link","https://linktr.ee/klefyl"]] },
+  jness:  { nome:"Jness",     link:[["Instagram",IGP("jness.ykts")],["Spotify","https://open.spotify.com/intl-it/artist/74J5cSFTDa8E4sgVwgbf77"],["YouTube","https://www.youtube.com/@jness.3eye"],["Tutti i link","https://linktr.ee/Jness.3eye"]] },
+  demos:  { nome:"Demos One", link:[["Instagram",IGP("demos_ykts")],["YouTube","https://www.youtube.com/@demos_one"],["Spotify","https://open.spotify.com/intl-it/artist/2HMP2duPmWP2PTuoUwvVT4"]] },
+  klefyl: { nome:"Klefyl",    link:[["Instagram",IGP("klefyl")],["Spotify","https://open.spotify.com/intl-it/artist/0C9wD61ffQuZcCrpLTS1po"],["YouTube","https://www.youtube.com/@klefyl"],["Tutti i link","https://linktr.ee/klefyl"]] },
   lello:  { nome:"Big Lello", link:[["Instagram",IGP("biglello.ykts")]] },
-  myki:   { nome:"mickk",     link:[["Instagram",IGP("miky_ciampi")],["Spotify","https://open.spotify.com/intl-it/artist/03VRBPZbPSTWpbd4NmPSvI"]], produzioni:["album","DWoOZm7xv26","DgC3QMeBc7E"] },
-  sgabbo: { nome:"sgabbo",    link:[["Instagram",IGP("sgabbo__")],["Spotify","https://open.spotify.com/intl-it/artist/1LBpn6jeva6rWsEsn6QwnH"]], produzioni:["album","DWoOZm7xv26","DgC3QMeBc7E"] }
+  myki:   { nome:"mickk",     link:[["Instagram",IGP("miky_ciampi")],["Spotify","https://open.spotify.com/intl-it/artist/03VRBPZbPSTWpbd4NmPSvI"]], produzioni:["DgC3QMeBc7E","DfFENhUT75p","DeeVV9Qh7l3","Dd6SNoRhiTZ","album","DZNRuG0oy9h","DWoOZm7xv26"] },
+  sgabbo: { nome:"sgabbo",    link:[["Instagram",IGP("sgabbo__")],["Spotify","https://open.spotify.com/intl-it/artist/1LBpn6jeva6rWsEsn6QwnH"]], produzioni:["DgC3QMeBc7E","DfFENhUT75p","DeeVV9Qh7l3","Dd6SNoRhiTZ","album","DZNRuG0oy9h","DWoOZm7xv26"] },
+  ghost:  { nome:"Ghost",     nota:"Ghost aka Steeni, DJ e producer di Alien Army. Due volte campione italiano DMC e IDA.", link:[["Instagram",IGP("djghost_pvm")],["Spotify","https://open.spotify.com/intl-it/artist/6ztRFZRLvogVldoYGP8PGO"]], produzioni:["focus","DZZm9w_jG3k","DYmScoIsj9q","DYCWMjbxBFl"] }
 };
-const CANTANTI = ["jness","demos","klefyl","lello"], PRODUTTORI = ["myki","sgabbo"];
+const CANTANTI = ["jness","demos","klefyl","lello"], PRODUTTORI = ["ghost","myki","sgabbo"];
 
-/* TAGLIE PROVVISORIE: numeri di prova, da sostituire con quelli veri.
-   Quando sono veri, scrivi false: sparisce l'avviso "taglie indicative". */
+/* TAGLIE PROVVISORIE: con true le taglie NON si vedono (sono numeri di prova).
+   Quando inserisci quelle vere, scrivi false e compaiono. */
 const TAGLIE_PROVVISORIE = true;
 const MISURE = ["S","M","L","XL"];
 
@@ -560,7 +669,7 @@ const DROPS = [
       taglie:{ "nera":{L:2,XL:2}, "bianca":{M:1,L:2,XL:1} },
       foto:{ "nera":["maxi-nera-fronte"], "bianca":["maxi-bianca-retro","maxi-bianca-fronte"] } }
   ]},
-  { nome:"GeenoCypher", stato:"soldout", prodotti:[
+  { nome:"GeenoCypher", stato:"soldout", quando:"estate 2026", prodotti:[
     { nome:"Tee GeenoCypher", opzioni:[["Maglia",["nera","bianca"]],["Logo",["rosa","bianco e nero"]]],
       foto:{
         "nera|rosa":["geeno-nera-rosa","geeno-dettaglio","geeno-indossate"],
@@ -571,15 +680,20 @@ const DROPS = [
   ]}
 ];
 
-const LOCANDINE = [["poster-anno1","Locandina del primo anno, 30 luglio"],["poster-50","Locandina della 50ª edizione"]];
-/* foto GeenoCypher: [file, descrizione, proporzione nel muro] */
+/* FOTO in fondo al sito, collettivo e live (non le serate del cypher): [file, descrizione] */
 const FOTO = [
-  ["hero-0","Fiamma davanti al pannello dipinto","3/4"],["c10","Pubblico con le mani alzate","3/4"],
-  ["c13","Pannello dipinto con un rapper","3/4"],["c5","MC al microfono tra il pubblico","3/4"],
-  ["c3","Due DJ alla console","3/4"],["c33","Ritratto con occhiali","4/5"],
-  ["hero-32","Il pubblico del cypher","3/4"],["c28","MC in giacca verde","3/4"],
-  ["c35","La console vista dall’alto","4/5"],["c8","MC al tramonto","3/4"],
-  ["c34","Il cerchio","4/5"],["c31","MC sotto le luci viola","3/4"]
+  ["crew-merch","Il gruppo con le tee GeenoCypher"],["crew-villa","Il gruppo sulla scalinata, Fasano, maggio 2026"],
+  ["crew-set","Sul set di un videoclip"],["crew-parco","Foto di gruppo al parco"],
+  ["crew-palco","Sul palco al tramonto"],["crew-milano","Il gruppo in trasferta a Milano"]
+];
+/* ARCHIVIO MERCH, dal più recente. Le tee GeenoCypher arrivano da DROPS (stato "soldout"). */
+const ARCHIVIO = [
+  { nome:"Fasano Antirazzista", quando:"maggio 2026", storia:"Tee in edizione limitata con Fasano Antirazzista, a sostegno di Prove di Volo.",
+    foto:[["m-anti-retro","Tee Fasano Antirazzista, retro"],["m-anti-fronte","Tee Fasano Antirazzista, davanti"],["m-anti-dj","La tee Fasano Antirazzista in console"],["m-anti-pila","Le tee Fasano Antirazzista"]] },
+  { nome:"Felpa Ragnatele", quando:"ottobre 2024", storia:"La felpa del release party di Ragnatele.",
+    foto:[["m-ragna-a","La felpa Ragnatele, davanti e dietro"],["m-ragna-b","Il retro della felpa al release party"],["m-ragna-d","La stampa sul retro, in console"]] },
+  { nome:"You Know The Slang", quando:"estate 2024", storia:"Le prime tee. Sul retro il disegno di @neenfale.",
+    foto:[["m-ykts-retro","Le prime tee, il disegno sul retro"],["m-ykts-fronte","Le prime tee, il logo davanti"],["m-ykts-mare","Le prime tee sugli scogli"],["m-ykts-seduto","La prima tee, il logo davanti"]] }
 ];
 /* foto che scorrono in apertura: [file, punto da tenere al centro] */
 const APERTURA = [["hero-0","60% 30%"],["hero-15","40% 40%"],["hero-17","60% 50%"],["hero-32","50% 60%"]];
@@ -594,12 +708,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const chi = a => a.map(k => ARTISTI[k].nome).join(' e ');
 const COLORI = ["var(--red)","var(--teal)","var(--orange)"];
 const copertina = (img, titolo, i) => img
-  ? `<img class="cover" src="img/r-${img}.webp" alt="" loading="lazy" decoding="async">`
+  ? `<img class="cover" src="img/${img[0]==='@' ? img.slice(1) : 'r-'+img}.webp" alt="" loading="lazy" decoding="async">`
   : `<div class="cover typo" style="--c:${COLORI[i%3]}" aria-hidden="true">${titolo}</div>`;
-const scheda = ([t,a,m,img,id], i) => `<a class="rel" href="${IG(id)}" ${ext}>${copertina(img,t,i)}<strong>${t}</strong><span>${chi(a)}</span><span>${m}</span></a>`;
+const ascolta = u => u[5] || IG(u[4]);
+const piattaforma = url => url.includes('spotify') ? 'Spotify' : url.includes('youtu') ? 'YouTube' : 'Instagram';
+const scheda = (u, i) => { const [t,a,m,img] = u; return `<a class="rel" href="${ascolta(u)}" ${ext}>${copertina(img,t,i)}<strong>${t}</strong><span>${chi(a)}</span><span>${m}</span></a>`; };
 const schedaPlaylist = () => `<a class="rel" href="${PLAYLIST_JNESS}" ${ext}><div class="cover typo" style="--c:var(--orange)" aria-hidden="true">This is Jness</div><strong>This is Jness</strong><span>playlist su Spotify</span></a>`;
 const schedaFocus = () => `<a class="rel" href="${FOCUS.url}" ${ext}><img class="cover" src="img/${FOCUS.cover}.webp" alt="" loading="lazy"><strong>${FOCUS.titolo}</strong><span>${FOCUS.breve}</span><span>${FOCUS.anno}</span></a>`;
-const schedaAlbum = () => `<a class="rel" href="${ALBUM.url}" ${ext}><img class="cover" src="img/${ALBUM.cover}.webp" alt="" loading="lazy"><strong>${ALBUM.titolo}</strong><span>${ALBUM.artista}</span><span>album, ${ALBUM.anno}</span></a>`;
+const schedaAlbum = () => `<a class="rel" href="${ALBUM.url}" ${ext}><img class="cover" src="img/${ALBUM.cover}.webp" alt="" loading="lazy"><strong>${ALBUM.titolo}</strong><span>${ALBUM.artista}</span><span>${ALBUM.tipo}, ${ALBUM.anno}</span></a>`;
 
 /* date del cypher, calcolate sul giorno di oggi in Italia */
 const oggi = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -608,19 +724,23 @@ const breve = iso => giornoDi(iso,{weekday:'short',day:'numeric',month:'short'})
 const prossima = CYPHER.edizioni.findIndex(e => e.data>=oggi);
 const visibile = i => CYPHER.annunciato || i===0;
 
+document.querySelectorAll('.booking-link').forEach(a => { a.href = BOOKING_MAIL ? `mailto:${BOOKING_MAIL}` : DM; if(!BOOKING_MAIL){ a.target = '_blank'; a.rel = 'noopener'; } });
+if(BOOKING_MAIL){ $('#mail').textContent = BOOKING_MAIL; $('#mail').hidden = false; }
+
 /* striscia in alto e ultima uscita */
-const [t0,a0,,img0,id0] = USCITE[0];
+const [t0,a0,,img0] = USCITE[0];
 const ed = CYPHER.edizioni[prossima];
 const voceCypher = ed && visibile(prossima) ? `Cypher ${ed.n}, ${giornoDi(ed.data,{weekday:'long',day:'numeric',month:'long'})}, ${CYPHER.ora}` : `${CYPHER.giorno} ${CYPHER.ora} al Colibrì`;
 const voci = [...(FOCUS ? [[`${FOCUS.titolo}, ${FOCUS.breve}`,"#uscite"]] : []),[`${t0} fuori ora`,"#uscite"],["Felpe GeenoCypher a dicembre","#merch"],[voceCypher,"#cypher"]];
 const giro = hidden => voci.concat(voci).map(([t,h]) => `<a href="${h}" ${hidden?'tabindex="-1" aria-hidden="true"':''}>${t}</a>`).join('');
 $('#run').innerHTML = giro(false) + giro(true);
-$('#now').href = FOCUS ? FOCUS.url : IG(id0);
+$('#now').href = FOCUS ? FOCUS.url : ascolta(USCITE[0]);
 $('#now').target = '_blank';
 $('#now').innerHTML = FOCUS
   ? `<img src="img/${FOCUS.cover}.webp" alt=""><div><strong>${FOCUS.titolo}</strong><span>${FOCUS.breve}</span></div><span class="play" aria-hidden="true"></span>`
   : `${img0?`<img src="img/r-${img0}.webp" alt="">`:'<span></span>'}<div><strong>${t0}</strong><span>${chi(a0)}, fuori ora</span></div><span class="play" aria-hidden="true"></span>`;
-$('#focus').innerHTML = FOCUS ? `<a class="focus" href="${FOCUS.url}" ${ext}><img src="img/${FOCUS.cover}.webp" alt="Copertina di ${FOCUS.disco}"><span class="testo"><h3>${FOCUS.titolo}</h3><p>${FOCUS.chi}</p><span>Dall’album ${FOCUS.disco}, ${FOCUS.anno}</span><span class="btn">Ascolta</span></span></a>` : '';
+$('#focus').innerHTML = FOCUS ? `<article class="feat focus"><a class="copertina" href="${FOCUS.url}" ${ext} aria-label="Ascolta ${FOCUS.titolo}"><img src="img/${FOCUS.cover}.webp" alt="Copertina di ${FOCUS.disco}"></a><h3>${FOCUS.titolo}</h3><p class="chi">${FOCUS.chi.split(', ').map(n => n.replace(/ /g,'\u00a0')).join(', ')}</p><p class="da">Dall’album ${FOCUS.disco}, ${FOCUS.anno}</p><div class="actions"><a class="btn" href="${FOCUS.url}" ${ext}>Ascolta</a></div></article>` : '';
+if(!FOCUS) $('#focus').remove();
 
 /* linea del tempo: passati, oggi, in programma */
 const parti = (iso) => ({ g:giornoDi(iso,{day:'numeric'}), m:giornoDi(iso,{month:'short'}).replace('.',''), a:iso.slice(0,4) });
@@ -631,14 +751,34 @@ const primoFuturo = eventi.findIndex(e => e.data>=oggi);
 const voceLive = (e,i) => {
   const d = parti(e.data), futuro = e.data>=oggi;
   const dentro = `<h3>${e.nome}</h3><p>${e.dove}</p>${e.nota?`<p>${e.nota}</p>`:''}${e.foto?`<figure><img src="img/${e.foto}.webp" alt="${e.nome}, ${e.dove}" loading="lazy" decoding="async">${e.credito?`<figcaption>Foto: ${e.credito}</figcaption>`:''}</figure>`:''}`;
-  return `<li class="${[futuro?'futuro':'passato', e.top?'top':'', i===primoFuturo?'primo':''].join(' ')}">
+  return `<li class="${[futuro?'futuro':'passato', e.top?'top':'', !futuro && !e.top && !e.galleria?'extra':'', i===primoFuturo?'primo':''].join(' ')}">
     <time datetime="${e.data}"><b>${d.g}</b><span>${d.m}${d.a!==oggi.slice(0,4)?` ${d.a}`:''}</span></time>
-    ${e.ig ? `<a class="ev" href="${IG(e.ig)}" ${ext}>${dentro}</a>` : `<div class="ev">${dentro}</div>`}</li>`;
+    ${e.ig ? `<a class="ev" href="${IG(e.ig)}" ${ext}>${dentro}</a>` : `<div class="ev">${dentro}</div>`}${e.galleria?`<div class="rail galleria" data-data="${e.data}" tabindex="0" aria-label="Foto: ${e.nome}, ${e.dove}">${e.galleria.map(([f,a,o]) => `<button type="button" class="${o}" aria-label="Ingrandisci: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}${e.galleria && e.credito?`<p class="gcredito">Foto: ${e.credito}</p>`:''}</li>`;
 };
 const righe = eventi.map(voceLive);
 const segnoOggi = `<li class="oggi${primoFuturo<0?'':' futuro'}"><strong>${eventi.some(e=>e.data===oggi) ? 'Si suona oggi' : `Oggi, ${giornoDi(oggi,{day:'numeric',month:'long'})}`}</strong></li>`;
 righe.splice(primoFuturo<0 ? righe.length : primoFuturo, 0, segnoOggi);
 $('#linea').innerHTML = righe.join('');
+const nascosti = $('#linea').querySelectorAll('li.extra').length, tutti = $('#tutti');
+tutti.hidden = !nascosti;
+const scritta = () => { const a = $('#linea').classList.contains('tutti'); tutti.textContent = a ? 'Solo i principali' : `Mostra altri ${nascosti} live`; tutti.setAttribute('aria-expanded', a); };
+tutti.onclick = () => { const y = tutti.getBoundingClientRect().top; $('#linea').classList.toggle('tutti'); scritta(); scrollBy({top:tutti.getBoundingClientRect().top-y, behavior:'instant'}); };
+scritta();
+
+const pross = eventi[primoFuturo];
+const nascosta = ed && !visibile(prossima) && (!pross || ed.data < pross.data);
+const biglietto = (iso, titolo, dove, ora, href) => {
+  const giorno = giornoDi(iso,{weekday:'long'}), n = $('#next');
+  const quando = iso===oggi ? 'Stasera' : giorno[0].toUpperCase()+giorno.slice(1);
+  n.href = href;
+  n.innerHTML = `<span class="data"><b>${parti(iso).g}</b><span>${parti(iso).m}</span></span><span class="info"><strong>${titolo}</strong><span>${quando}${ora?`, ore ${ora}`:''}</span><span>${dove}</span></span>`;
+  n.hidden = false;
+};
+if(nascosta) biglietto(ed.data, 'GeenoCypher', CYPHER.luogo, CYPHER.ora, '#cypher');
+else if(pross){
+  const cy = pross.nome.startsWith('GeenoCypher');
+  biglietto(pross.data, pross.nome, pross.dove, cy ? CYPHER.ora : '', cy ? '#cypher' : '#live');
+}
 
 /* foto in apertura */
 const slides = $('#slides');
@@ -651,22 +791,45 @@ $('#inizio').addEventListener('click', e => { if(!e.target.closest('a')){ next()
 new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; auto(); }).observe($('#inizio'));
 document.addEventListener('visibilitychange', auto);
 
-/* album e cassa delle uscite */
-$('#album').innerHTML = `<a class="sleeve" href="${ALBUM.url}" ${ext} aria-label="Ascolta ${ALBUM.titolo} su Spotify"><span class="peek"></span><img src="img/${ALBUM.cover}.webp" alt="Copertina di ${ALBUM.titolo}" loading="lazy"></a>
-  <h3>${ALBUM.titolo}</h3><p>${ALBUM.artista}, album</p>
-  <div class="actions"><a class="btn" href="${ALBUM.url}" ${ext}>Ascolta</a><button type="button" class="btn line" id="tbtn" aria-expanded="false" aria-controls="tracks">Tracce</button><a class="btn line" href="${PLAYLIST_JNESS}" ${ext}>This is Jness</a></div>
-  <ol class="tracks" id="tracks" hidden>${ALBUM.tracce.map(([t,d])=>`<li><span>${t}</span><time>${d}</time></li>`).join('')}</ol>`;
-$('#tbtn').onclick = e => { const l = $('#tracks'); l.hidden = !l.hidden; e.currentTarget.setAttribute('aria-expanded', !l.hidden); e.currentTarget.textContent = l.hidden ? 'Tracce' : 'Chiudi tracce'; };
-$('#crate').innerHTML = USCITE.map(scheda).join('');
+/* album in evidenza */
+$('#album').innerHTML = `<article class="feat lp"><a class="copertina" href="${ALBUM.url}" ${ext} aria-label="Ascolta ${ALBUM.titolo} su Spotify"><img src="img/${ALBUM.cover}.webp" alt="Copertina di ${ALBUM.titolo}" loading="lazy"></a>
+  <h3>${ALBUM.titolo}</h3><p class="chi">${ALBUM.artista}</p><p class="da">${ALBUM.tipo}, ${ALBUM.tracce.length} brani, ${ALBUM.anno}</p>
+  <div class="actions"><a class="btn" href="${ALBUM.url}" ${ext}>Ascolta</a><button type="button" class="btn line" id="tbtn" aria-expanded="false" aria-controls="tracks">Tracce</button></div>
+  <ol class="tracks" id="tracks" hidden>${ALBUM.tracce.map(([t,d])=>`<li><span>${t}</span><time>${d}</time></li>`).join('')}</ol></article>`;
+$('#tbtn').onclick = e => { const l = $('#tracks'); l.hidden = !l.hidden; $('#vetrina').classList.toggle('aperta', !l.hidden); e.currentTarget.setAttribute('aria-expanded', !l.hidden); e.currentTarget.textContent = l.hidden ? 'Tracce' : 'Chiudi tracce'; };
+
+/* tutta la musica: per anno, filtrabile per artista */
+let filtro = '', aperto = false;
+const anni = [...new Set(USCITE.map(u => u[2].slice(-4)))];
+const disco = (u, i) => { const [t,a,m,img] = u, url = ascolta(u), mese = m.length>4 ? m.slice(0,-5)+', ' : '';
+  return `<a class="rel" href="${url}" ${ext}>${copertina(img,t,i)}<strong>${t}</strong><span>${chi(a)}</span><span class="dove">${mese}${piattaforma(url)}</span></a>`; };
+function musica(){
+  const lista = USCITE.filter(u => !filtro || u[1].includes(filtro));
+  const presenti = anni.filter(a => lista.some(u => u[2].endsWith(a)));
+  const mostra = filtro || aperto ? presenti : presenti.slice(0,1);
+  $('#dischi').innerHTML = mostra.map(a => `<div class="anno"><h4>${a}</h4><div class="dischi">${lista.filter(u => u[2].endsWith(a)).map(disco).join('')}</div></div>`).join('');
+  const resto = anni.slice(1), b = $('#piu');
+  b.hidden = !!filtro || !resto.length;
+  b.textContent = aperto ? `Solo il ${anni[0]}` : `Mostra ${resto.slice(0,-1).join(', ')}${resto.length>1?' e ':''}${resto[resto.length-1]}`;
+  b.setAttribute('aria-expanded', aperto);
+  $('#filtri').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k===filtro));
+}
+$('#filtri').innerHTML = [''].concat(CANTANTI).map(k => `<button type="button" data-k="${k}">${k ? ARTISTI[k].nome : 'Tutti'}</button>`).join('');
+$('#filtri').querySelectorAll('button').forEach(b => b.onclick = () => { filtro = b.dataset.k; musica(); });
+$('#piu').onclick = () => { const b = $('#piu'), y = b.getBoundingClientRect().top; aperto = !aperto; musica(); if(!aperto) scrollBy({top:b.getBoundingClientRect().top-y, behavior:'instant'}); };
+musica();
 
 /* visore a tutto schermo */
 const viewer = $('#viewer'), vtrack = $('#vtrack');
 let opener = null, pushed = false, vlist = [], posto = 0;
-const vmark = () => { const n = Math.round(vtrack.scrollLeft/(vtrack.clientWidth||1)); $('#vcount').textContent = vlist.length>1 ? `${n+1} / ${vlist.length}` : ''; };
+/* a tutto schermo si carica la versione grande, solo per la foto aperta e quelle accanto */
+const HD = new Set(["crew-milano", "crew-palco", "crew-parco", "crew-villa", "ev-kambusa-1", "ev-kambusa-2", "ev-kambusa-3", "ev-kambusa-4", "ev-kambusa-5", "ev-kambusa-6", "ev-monopoli-1", "ev-monopoli-2", "ev-monopoli-3", "ev-monopoli-4", "ev-monopoli-5", "ev-monopoli-6", "ev-putignano-1", "ev-putignano-2", "ev-putignano-3", "ev-putignano-4", "ev-putignano-5", "ev-villa-1", "ev-villa-2", "ev-villa-3", "ev-villa-4", "ev-villa-5", "ev-villa-6", "m-anti-dj", "m-ragna-a", "m-ragna-b", "m-ragna-d", "m-ykts-fronte", "m-ykts-mare", "m-ykts-retro", "m-ykts-seduto"]);
+const vload = n => [n-1,n,n+1].forEach(i => { const im = vtrack.children[i] && vtrack.children[i].firstElementChild; if(im && !im.getAttribute('src')) im.src = im.dataset.src; });
+const vmark = () => { const n = Math.round(vtrack.scrollLeft/(vtrack.clientWidth||1)); vload(n); $('#vcount').textContent = vlist.length>1 ? `${n+1} / ${vlist.length}` : ''; };
 function vfill(list, start=0){
   vlist = list;
-  vtrack.innerHTML = list.map(([f,alt]) => `<div class="v-slide"><img src="img/${f}.webp" alt="${alt}" decoding="async"></div>`).join('');
-  vtrack.scrollLeft = start*vtrack.clientWidth; vmark();
+  vtrack.innerHTML = list.map(([f,alt]) => `<div class="v-slide"><img data-src="img/${HD.has(f)?'hd/':''}${f}.webp" alt="${alt}" decoding="async"></div>`).join('');
+  vtrack.scrollLeft = start*vtrack.clientWidth; vload(start); vmark();
 }
 function vopen(list, start, info){
   opener = document.activeElement; posto = scrollY; viewer.hidden = false;
@@ -701,9 +864,9 @@ function apriProdotto(drop, p, key){
       const key = scelta.join('|'), fuori = finito(drop,p,key), ci = disponibili(p,key);
       box.innerHTML = `<div class="v-row"><h3>${p.nome}</h3><span class="stamp">${fuori?'Sold out':'Ultimi pezzi'}</span></div>
         ${p.opzioni.map(([nome,valori],o) => `<div class="chips" role="group" aria-label="${nome}">${valori.map(v => `<button type="button" data-o="${o}" data-v="${v}" aria-pressed="${scelta[o]===v}">${nome} ${v}</button>`).join('')}</div>`).join('')}
-        ${fuori || !p.taglie ? '' : `<ul class="taglie" aria-label="Taglie">${MISURE.map(m => `<li class="${ci.includes(m)?'':'no'}">${m}<span class="sr">${ci.includes(m)?' disponibile':' non disponibile'}</span></li>`).join('')}</ul>
-        <p class="nota">${TAGLIE_PROVVISORIE ? 'Taglie indicative, da confermare. ' : ''}Si prende solo dal vivo.</p>`}
-        ${fuori ? '' : `<a class="btn" href="https://www.instagram.com/ykts_sistema/" ${ext}>Chiedi la tua taglia</a>`}`;
+        ${fuori || !p.taglie || TAGLIE_PROVVISORIE ? '' : `<ul class="taglie" aria-label="Taglie">${MISURE.map(m => `<li class="${ci.includes(m)?'':'no'}">${m}<span class="sr">${ci.includes(m)?' disponibile':' non disponibile'}</span></li>`).join('')}</ul>
+        <p class="nota">Si prende solo dal vivo.</p>`}${!fuori && TAGLIE_PROVVISORIE ? '<p class="nota">Chiedici le taglie rimaste. Si prende solo dal vivo.</p>' : ''}
+        ${fuori ? '' : `<a class="btn" href="${DM}" ${ext}>Chiedi la tua taglia</a>`}`;
       box.querySelectorAll('.chips button').forEach(b => b.onclick = () => {
         scelta[b.dataset.o] = b.dataset.v; draw(); vfill(foto());
         box.querySelector(`[data-o="${b.dataset.o}"][aria-pressed=true]`).focus({preventScroll:true});
@@ -715,17 +878,23 @@ function apriProdotto(drop, p, key){
 DROPS.forEach(drop => {
   const d = document.createElement('div'); d.className = 'drop';
   const fine = drop.stato==='soldout';
-  d.innerHTML = `<div class="drop-head">${drop.arte ? `<h3><span class="sr">${drop.nome}</span><img src="img/${drop.arte}.webp" alt="" loading="lazy"></h3>` : `<h3>${drop.nome}</h3>`}<span class="stamp">${fine?'Sold out':'Ultimi pezzi'}</span></div>${!fine && TAGLIE_PROVVISORIE ? '<p class="prov">Taglie indicative, da confermare dal vivo.</p>' : ''}<div class="grid"></div>`;
+  d.innerHTML = `<div class="drop-head">${drop.arte ? `<h3><span class="sr">${drop.nome}</span><img src="img/${drop.arte}.webp" alt="" loading="lazy"></h3>` : `<div><h3>${drop.nome}</h3>${drop.quando?`<p class="quando">${drop.quando}</p>`:''}</div>`}<span class="stamp">${fine?'Sold out':'Ultimi pezzi'}</span></div><div class="grid"></div>`;
   const g = d.querySelector('.grid');
   drop.prodotti.forEach(p => Object.keys(p.foto).forEach(key => {
     const [maglia, logo] = key.split('|');
     const b = document.createElement('button'); b.type='button'; b.className='tile';
     const esaurito = !fine && finito(drop,p,key), ci = disponibili(p,key);
-    b.innerHTML = `<img src="img/${p.foto[key][0]}.webp" alt="" loading="lazy" decoding="async">${esaurito?'<em>Sold out</em>':''}<span><strong>${p.nome.replace(' GeenoCypher','')} ${maglia}</strong>${logo?`<small>logo ${logo}</small>`:''}${!fine && !esaurito && ci.length ? `<small class="sizes">${ci.join('  ')}</small>` : ''}</span>`;
+    b.innerHTML = `<img src="img/${p.foto[key][0]}.webp" alt="" loading="lazy" decoding="async">${esaurito?'<em>Sold out</em>':''}<span><strong>${p.nome.replace(' GeenoCypher','')} ${maglia}</strong>${logo?`<small>logo ${logo}</small>`:''}${!TAGLIE_PROVVISORIE && !fine && !esaurito && ci.length ? `<small class="sizes">${ci.join('  ')}</small>` : ''}</span>`;
     b.onclick = () => apriProdotto(drop, p, key);
     g.appendChild(b);
   }));
-  $('#drops').appendChild(d);
+  $(fine ? '#archivio' : '#drops').appendChild(d);
+});
+ARCHIVIO.forEach(v => {
+  const d = document.createElement('article'); d.className = `voce${v.foto.length===3?' tre':''}`;
+  d.innerHTML = `<div class="voce-testo"><h4>${v.nome}</h4><p class="quando">${v.quando}</p><p class="storia">${v.storia}</p></div><div class="rail" tabindex="0" aria-label="Foto: ${v.nome}">${v.foto.map(([f,a]) => `<button type="button" aria-label="Ingrandisci: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy" decoding="async"></button>`).join('')}</div>`;
+  d.querySelectorAll('button').forEach((b,i) => b.onclick = () => vopen(v.foto, i));
+  $('#archivio').appendChild(d);
 });
 
 /* radio: disco che gira */
@@ -757,11 +926,11 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; if(seen) wake(); },
 let lato = 0;
 function lati(){
   const s = RADIO[lato];
-  radio.classList.toggle('b', lato===1);
+  radio.classList.toggle('b', lato===1); radio.classList.toggle('c', lato===2);
   $('#ringtext').textContent = `YKTS radio ✶ ${s.nome} ✶ YKTS radio ✶ ${s.nome} ✶ `;
   $('#l-side').textContent = s.lato;
   $('#sideinfo').textContent = s.testo;
-  $('#sidecta').innerHTML = s.url ? `<a class="btn ink" href="${s.url}" ${ext}>Apri su Spotify</a>` : `<span class="btn line">Presto su Spotify</span>`;
+  $('#sidecta').innerHTML = s.url ? `<a class="btn ink" href="${s.url}" ${ext}>Apri su Spotify</a>` : `<p class="attesa">playlist in preparazione</p>`;
   $('#sides').querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', i===lato));
 }
 $('#sides').innerHTML = RADIO.map(s => `<button type="button"><b>${s.lato}</b>${s.nome}</button>`).join('');
@@ -777,13 +946,15 @@ lati(); deck.classList.toggle('on', playing);
 function pannello(k){
   const a = ARTISTI[k];
   const lavori = a.produzioni
-    ? a.produzioni.map((id,i) => id==='album' ? schedaAlbum() : scheda(USCITE.find(u=>u[4]===id), i))
-    : (FOCUS && FOCUS.artisti.includes(k) ? [schedaFocus()] : []).concat(k==='jness' ? [schedaPlaylist(), schedaAlbum()] : []).concat(USCITE.filter(u => u[1].includes(k)).map(scheda));
-  return `<div class="rail">${lavori.join('')}</div><div class="actions">${a.link.map(([t,u]) => `<a class="btn line" href="${u}" ${ext}>${t}</a>`).join('')}</div>`;
+    ? a.produzioni.map((id,i) => id==='album' ? schedaAlbum() : id==='focus' ? (FOCUS ? schedaFocus() : '') : scheda(USCITE.find(u=>u[4]===id), i))
+    : (FOCUS && FOCUS.artisti.includes(k) ? [schedaFocus()] : []).concat(k==='jness' ? [schedaPlaylist()] : []).concat(USCITE.filter(u => u[1].includes(k)).map(scheda));
+  return `${a.nota?`<p class="nota">${a.nota}</p>`:''}<div class="rail">${lavori.join('')}</div><div class="actions">${a.link.map(([t,u]) => `<a class="btn line" href="${u}" ${ext}>${t}</a>`).join('')}</div>`;
 }
 const nomeBtn = k => `<button type="button" class="name" data-k="${k}" aria-expanded="false" aria-controls="p-${k}"><span>${ARTISTI[k].nome}</span></button>`;
 $('#lineup').innerHTML = CANTANTI.map(k => `<li>${nomeBtn(k)}<div class="panel" id="p-${k}" hidden></div></li>`).join('');
-$('#prod').innerHTML = PRODUTTORI.map(nomeBtn).join('') + PRODUTTORI.map(k => `<div class="panel" id="p-${k}" hidden></div>`).join('');
+const titoli = k => ARTISTI[k].produzioni.map(id => id==='album' ? ALBUM.titolo : id==='focus' ? (FOCUS ? FOCUS.titolo : '') : USCITE.find(u => u[4]===id)[0]).filter(Boolean);
+const elenco = l => l.length>4 ? `${l.slice(0,3).join(', ')} e altri ${l.length-3}` : l.join(', ');
+$('#prod').innerHTML = PRODUTTORI.map(k => `<div class="cella">${nomeBtn(k)}<small>${elenco(titoli(k))}</small></div><div class="panel" id="p-${k}" hidden></div>`).join('');
 const nomi = [...document.querySelectorAll('.name')];
 nomi.forEach(b => b.onclick = () => {
   const apri = b.getAttribute('aria-expanded')!=='true';
@@ -801,7 +972,7 @@ function misura(){
   };
   const c = nomi.filter(b => CANTANTI.includes(b.dataset.k)), p = nomi.filter(b => PRODUTTORI.includes(b.dataset.k));
   adatta(c,190).forEach((v,i) => c[i].style.fontSize = v+'px');
-  const s = Math.min(...adatta(p,120)); p.forEach(b => b.style.fontSize = s+'px');
+  const s = Math.min(...adatta(p,150)); p.forEach(b => b.style.fontSize = s+'px');
 }
 misura(); document.fonts && document.fonts.ready.then(misura);
 let wid = innerWidth; addEventListener('resize', () => { if(innerWidth!==wid){ wid = innerWidth; misura(); } });
@@ -809,20 +980,25 @@ let wid = innerWidth; addEventListener('resize', () => { if(innerWidth!==wid){ w
 /* GeenoCypher */
 $('#quando').textContent = `${CYPHER.giorno} ${CYPHER.ora}`;
 $('#dove').textContent = CYPHER.luogo;
+const altre = l => l.length ? `<li class="altre"><b>+${l.length}</b><div><strong>${l.length>1?`Dalla ${l[0].n} alla ${l[l.length-1].n}`:`La ${l[0].n}`}</strong><span>le date escono con il programma</span></div></li>` : '';
 $('#cal').innerHTML = prossima<0
   ? `<h3>Programma</h3><p>le prossime date stanno arrivando</p>`
   : `<h3>${CYPHER.programma}</h3>${CYPHER.frase?`<p>${CYPHER.frase}</p>`:''}<ol>${CYPHER.edizioni.map((e,i) => {
+      if(!visibile(i)) return '';
       const stato = i===prossima ? 'next' : (i<prossima ? 'past' : '');
       const fuoriGiorno = giornoDi(e.data,{weekday:'long'}).toLowerCase()!==CYPHER.giorno.toLowerCase();
-      const dettagli = [e.modalita, e.iscrizione].filter(Boolean).join(', ') || 'modalità in arrivo';
-      return `<li class="${stato}"${stato==='next'?' aria-current="date"':''}><b>${e.n}</b><div>${visibile(i)
-        ? `<strong>${breve(e.data)}, ${CYPHER.ora}</strong><span>${fuoriGiorno?`di ${giornoDi(e.data,{weekday:'long'})}, `:''}${dettagli}</span>`
-        : `<strong>in arrivo</strong>`}</div></li>`;
-    }).join('')}</ol>`;
-$('#posters').innerHTML = LOCANDINE.map(([f,a]) => `<button type="button" aria-label="Ingrandisci: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy"></button>`).join('');
-$('#posters').querySelectorAll('button').forEach((b,i) => b.onclick = () => vopen(LOCANDINE, i));
-$('#wall').innerHTML = FOTO.map(([f,a,r]) => `<button type="button" aria-label="Ingrandisci: ${a}"><img src="img/${f}.webp" alt="${a}" style="--r:${r}" loading="lazy" decoding="async"></button>`).join('');
-$('#wall').querySelectorAll('button').forEach((b,i) => b.onclick = () => vopen(FOTO.map(([f,a]) => [f,a]), i));
+      const dettagli = [fuoriGiorno?`di ${giornoDi(e.data,{weekday:'long'})}`:'', e.modalita, e.iscrizione].filter(Boolean).join(', ');
+      return `<li class="${stato}"${stato==='next'?' aria-current="date"':''}><b>${e.n}</b><div><strong>${breve(e.data)}, ${CYPHER.ora}</strong>${dettagli?`<span>${dettagli}</span>`:''}</div></li>`;
+    }).join('')}${altre(CYPHER.edizioni.filter((e,i) => !visibile(i) && e.data>=oggi))}</ol>`;
+const locandine = (id, lista) => {
+  $(id).innerHTML = lista.map(([f,a]) => `<button type="button" aria-label="Ingrandisci: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy" decoding="async"></button>`).join('');
+  $(id).querySelectorAll('button').forEach((b,i) => b.onclick = () => vopen(lista, i));
+};
+locandine('#wall', FOTO);
+document.querySelectorAll('.galleria').forEach(g => {
+  const lista = eventi.find(e => e.galleria && e.data===g.dataset.data).galleria;
+  g.querySelectorAll('button').forEach((b,i) => b.onclick = () => vopen(lista, i));
+});
 
 /* menu in basso: evidenzia la sezione visibile */
 const tabs = [...document.querySelectorAll('.tabs a')];
