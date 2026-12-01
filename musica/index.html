@@ -88,6 +88,7 @@
       <div id="s-barra" hidden><div class="barra" id="barra"><i></i></div><div class="tempo"><span id="t-ora">0:00</span><span id="t-fine">0:00</span></div></div>
       <div class="comandi"><button type="button" class="btn ink vai" id="vai" aria-pressed="false">Suona</button><a class="btn line" id="fuori" target="_blank" rel="noopener">Apri su Spotify</a></div>
       <div class="spazio" id="spazio"></div>
+      <div class="spazio" id="spazio-yt" hidden></div>
       <p class="stato" id="stato" aria-live="polite"></p>
     </div>
     <div class="buste" id="buste" role="group" aria-label="Scegli il disco"></div>
@@ -115,7 +116,7 @@
 <nav class="tabs" aria-label="Sezioni">
   <span class="pill" aria-hidden="true"></span>
   <a class="casa" data-p="home" aria-label="Home"><svg class="logo" aria-hidden="true"><use href="#ykts-logo"/></svg></a>
-  <a data-p="musica">Ascolta</a><a data-p="merch">Merch</a><a data-p="cypher">Cypher</a><a data-p="live">Live</a><a data-p="collettivo">Collettivo</a>
+  <a data-p="musica">Ascolta</a><a data-p="merch">Merch</a><a data-p="cypher">Cypher</a><a data-p="live">Live</a>
 </nav>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Foto a tutto schermo" hidden>
