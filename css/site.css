@@ -506,3 +506,15 @@ body.sub #cypher{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vma
   #collettivo .wall{columns:3}
 }
 @media(max-width:899px){#merch .grid{padding-inline:0}}
+
+/* Live: evento in evidenza senza foto (Strada Chiusa) */
+.fatto.nofoto{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-height:220px;padding:20px 18px;background:var(--red);color:#000;text-decoration:none;position:relative}
+.fatto.nofoto small{color:#000;opacity:.8;font-size:13.5px}
+.fatto.nofoto .tag{align-self:flex-start;margin-bottom:auto;background:#000;color:#fff;opacity:1;padding:4px 8px;font:600 11.5px/1 var(--body,inherit);letter-spacing:.02em}
+.fatto.nofoto strong{margin-top:14px;font-size:30px;line-height:1.05}
+.fatto.nofoto p{margin:8px 0 0;font-size:15px;line-height:1.35;max-width:34ch}
+.fatto.nofoto .vai{margin-top:12px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:700px){.fatto.nofoto{min-height:300px;padding:26px 24px}.fatto.nofoto strong{font-size:40px}}
+/* giradischi: video YouTube sotto il disco */
+#spazio-yt{margin-top:14px}
+#spazio-yt iframe{display:block;border:0;border-radius:12px;width:100%;height:auto;aspect-ratio:16/9;background:#000}
