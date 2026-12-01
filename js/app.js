@@ -23,15 +23,15 @@ const ALBUM = {
    [titolo, chi (sigle), mese e anno, immagine in img/r-….webp oppure "", codice del post Instagram, link per ascoltare]
    Se il link per ascoltare manca, si apre il post Instagram. */
 const SP = id => `https://open.spotify.com/intl-it/album/${id}`;
-const YT = id => `https://www.youtube.com/watch?v=${id}`;
+const ytLink = id => `https://www.youtube.com/watch?v=${id}`;
 const PL = id => `https://www.youtube.com/playlist?list=${id}`;
 const USCITE = [
-  ["Cammino (passi)",        ["klefyl"],         "nov 2026","cammino",      "DgC3QMeBc7E", YT("suvm0-bA5aY")],
-  ["Pecc’ BlaBla",           ["jness"],          "ott 2026","pecc",         "DfFENhUT75p", YT("YAVmYz-UAE0")],
-  ["Yes Broder",             ["demos"],          "ott 2026","d-nome",       "DeeVV9Qh7l3", YT("W9H_Wa830c8")],
+  ["Cammino (passi)",        ["klefyl"],         "nov 2026","cammino",      "DgC3QMeBc7E", ytLink("suvm0-bA5aY")],
+  ["Pecc’ BlaBla",           ["jness"],          "ott 2026","pecc",         "DfFENhUT75p", ytLink("YAVmYz-UAE0")],
+  ["Yes Broder",             ["demos"],          "ott 2026","d-nome",       "DeeVV9Qh7l3", ytLink("W9H_Wa830c8")],
   ["2 Settembre",            ["klefyl","demos"], "ott 2026","settembre-uff","DcyuXzxNoC2", SP("1mzMcanEzBdwfA8DKVzRk4")],
   ["Cartoncino",             ["lello"],          "ott 2026","cartoncino",   "DeJhQkRhZRQ"],
-  ["Sind",                   ["demos"],          "set 2026","sind",         "Dd6SNoRhiTZ", YT("xqe4IWcFGQE")],
+  ["Sind",                   ["demos"],          "set 2026","sind",         "Dd6SNoRhiTZ", ytLink("xqe4IWcFGQE")],
   ["Terra Amara",            ["jness"],          "lug 2026","@terra-amara", "",            SP("4Ge1lB25cKnkruiCWQ1hkX")],
   ["Fratellì",               ["jness","ghost"],  "giu 2026","fratelli-uff", "DZZm9w_jG3k", SP("5iVYM1wT7Fsvv4TCU08gN2")],
   ["La nascita di Venere",   ["klefyl"],         "giu 2026","venere-uff",   "DZNRuG0oy9h", SP("4Mp6h8x5C2QCCkhlTOhos1")],
@@ -41,8 +41,8 @@ const USCITE = [
   ["Av Arrvè",               ["jness"],          "mar 2026","avarrve-uff",  "DWoOZm7xv26", SP("0Czuk1QPHuRpjfbDgB1cfN")],
   ["War Zone RMX",           ["demos"],          "mar 2026","warzone",      "DWJvmqgDCea"],
   ["CONTAINER",              ["jness"],          "gen 2026","container",    "",            SP("134CWUXkWMRzPCQEZUACVl")],
-  ["Figli delle sbandate",   ["klefyl"],         "ott 2025","sbandate",     "DQZoY1kCJm8", YT("uAKJx_R9U5c")],
-  ["Da Heartbreaka",         ["jness"],          "ott 2025","heartbreaka",  "DP3qKt5CCVx", YT("-7aIOyXHQy0")],
+  ["Figli delle sbandate",   ["klefyl"],         "ott 2025","sbandate",     "DQZoY1kCJm8", ytLink("uAKJx_R9U5c")],
+  ["Da Heartbreaka",         ["jness"],          "ott 2025","heartbreaka",  "DP3qKt5CCVx", ytLink("-7aIOyXHQy0")],
   ["Secret Punch freestyle", ["demos"],          "set 2025","secret-punch", "DOa7a1yDCnt"],
   ["Il Protettore Challenge", ["lello"],         "ago 2025","protettore",   "DN-nEWoiHxY"],
   ["Piranha",                ["jness"],          "ago 2025","piranha",      "",            SP("7cxKMpssPoqKQ4dkyWCn18")],
@@ -92,6 +92,8 @@ const LIVE = [
     galleria:[["ev-putignano-1","Art in Progress, Putignano, foto 1","h"],["ev-putignano-2","Art in Progress, Putignano, foto 2","h"],["ev-putignano-3","Art in Progress, Putignano, foto 3","h"],["ev-putignano-4","Art in Progress, Putignano, foto 4","h"],["ev-putignano-5","Art in Progress, Putignano, foto 5","h"]] },
   { data:"2026-05-25", nome:"Giornata dell’Arte", dove:"Monopoli",                ig:"DX9FQpgKaWt",
     galleria:[["ev-monopoli-1","Giornata dell’Arte, Monopoli, foto 1","h"],["ev-monopoli-2","Giornata dell’Arte, Monopoli, foto 2","v"],["ev-monopoli-3","Giornata dell’Arte, Monopoli, foto 3","h"],["ev-monopoli-4","Giornata dell’Arte, Monopoli, foto 4","v"],["ev-monopoli-5","Giornata dell’Arte, Monopoli, foto 5","v"],["ev-monopoli-6","Giornata dell’Arte, Monopoli, foto 6","v"]] },
+  { data:"2026-07-04", nome:"Strada Chiusa", dove:"Via Monteschiavo, Acquaviva delle Fonti", ig:"", top:true,
+    nota:"Tredicesima edizione. Jness sul palco alle 20:30, prima di Havoc dei Mobb Deep", scheda:"https://stradachiusa.it/strada-chiusa-2026/" },
   { data:"2026-07-30", nome:"Un anno di GeenoCypher", dove:"Palazzetto dello Sport, Fasano", ig:"DbqE6vdqCDq", top:true, credito:"Mauro Di Bari",
     galleria:[["anno-1","Un anno di GeenoCypher: al microfono davanti al pubblico","v"],["anno-2","Un anno di GeenoCypher: mani alzate tra il pubblico","v"],["anno-3","Un anno di GeenoCypher: il cerchio intorno al microfono","v"],["anno-4","Un anno di GeenoCypher: in consolle","v"]] },
   { data:"2027-01-04", nome:"YKTS Live",          dove:"Kambusa, Monopoli",       ig:"" }
@@ -104,7 +106,7 @@ const BOOKING_MAIL = "";
 
 const IGP = u => `https://www.instagram.com/${u}/`;
 const ARTISTI = {
-  jness:  { nome:"Jness",     link:[["Instagram",IGP("jness.ykts")],["Spotify","https://open.spotify.com/intl-it/artist/74J5cSFTDa8E4sgVwgbf77"],["YouTube","https://www.youtube.com/@jness.3eye"],["Tutti i link","https://linktr.ee/Jness.3eye"]] },
+  jness:  { nome:"Jness",     link:[["Instagram",IGP("jness.ykts")],["Spotify","https://open.spotify.com/intl-it/artist/74J5cSFTDa8E4sgVwgbf77"],["YouTube","https://www.youtube.com/@jness.3eye"],["SoundCloud","https://on.soundcloud.com/Aug1WHDoUmxcuGH2A"],["Tutti i link","https://linktr.ee/Jness.3eye"]] },
   demos:  { nome:"Demos One", link:[["Instagram",IGP("demos_ykts")],["YouTube","https://www.youtube.com/@demos_one"],["Spotify","https://open.spotify.com/intl-it/artist/2HMP2duPmWP2PTuoUwvVT4"]] },
   klefyl: { nome:"Klefyl",    link:[["Instagram",IGP("klefyl")],["Spotify","https://open.spotify.com/intl-it/artist/0C9wD61ffQuZcCrpLTS1po"],["YouTube","https://www.youtube.com/@klefyl"],["Tutti i link","https://linktr.ee/klefyl"]] },
   lello:  { nome:"Big Lello", link:[["Instagram",IGP("biglello.ykts")]] },
@@ -206,11 +208,17 @@ const primoFuturo = eventi.findIndex(e => e.data>=oggi);
 $('#arrivo').innerHTML = eventi.filter(e => e.data>=oggi && !/cypher/i.test(e.nome)).map(e => { const d = parti(e.data);
   return `<li><time datetime="${e.data}"><b>${d.g}</b><span>${d.m}${d.a!==oggi.slice(0,4)?` ${d.a}`:''}</span></time><div><strong>${e.data===oggi?'Stasera: ':''}${e.nome}</strong><small>${[e.dove,e.nota].filter(Boolean).join('. ')}</small></div></li>`; }).join('')
   || '<li><time></time><div><strong>Nuove date in arrivo</strong></div></li>';
-const passati = eventi.filter(e => e.data<oggi && e.galleria && !/cypher/i.test(e.nome)).reverse();
+const passati = eventi.filter(e => e.data<oggi && (e.galleria || e.scheda) && !/cypher/i.test(e.nome)).reverse();
 const quandoEv = e => giornoDi(e.data,{day:'numeric',month:'long',year:'numeric'});
 passati.forEach((e,i) => {
-  const b = document.createElement('button'); b.type = 'button';
   const largo = i===0 || (i===passati.length-1 && (passati.length-1)%2===1);
+  if(!e.galleria){
+    const a = document.createElement('a'); a.href = e.scheda; a.target = '_blank'; a.rel = 'noopener';
+    a.className = `fatto nofoto${largo?' largo':''}`;
+    a.innerHTML = `<small class="tag">In evidenza</small><strong>${e.nome}</strong><small>${e.dove}</small><small>${quandoEv(e)}</small><p>${e.nota||''}</p><span class="vai">Scheda dell’evento</span>`;
+    $('#fatti').appendChild(a); return;
+  }
+  const b = document.createElement('button'); b.type = 'button';
   b.className = `fatto${largo?' largo':''}`;
   b.innerHTML = `<img src="img/${e.galleria[0][0]}.webp" alt="" loading="lazy" decoding="async"><strong>${e.nome}</strong><small>${e.dove}</small><small>${giornoDi(e.data,{day:'numeric',month:'short'}).replace('.','')}, ${e.galleria.length>1?`${e.galleria.length} foto`:'1 foto'}</small>`;
   b.onclick = () => vopen(e.galleria, 0, box => { box.innerHTML = `<h3>${e.nome}</h3><p>${[e.dove, quandoEv(e), e.nota].filter(Boolean).join('. ')}${e.credito?`. Foto: ${e.credito}`:''}</p>${e.ig?`<a class="btn" href="${IG(e.ig)}" ${ext}>Il post su Instagram</a>`:''}`; });
@@ -334,9 +342,9 @@ ARCHIVIO.forEach(v => voceArchivio(v.foto[0][0], v.nome, v.quando, () => vopen(v
 const spUri = url => { const m = (url||'').match(/(track|album|playlist)\/([A-Za-z0-9]+)/); return m && url.includes('spotify') ? { uri:`spotify:${m[1]}:${m[2]}`, id:m[2] } : null; };
 const coverSp = url => `img/sp-${spUri(url).id}.webp`;
 const EVIDENZA = [
-  ...(FOCUS ? [{ titolo:FOCUS.titolo, breve:FOCUS.titolo, chi:FOCUS.chi, url:FOCUS.url, cover:coverSp(FOCUS.url), colore:'' }] : []),
-  { titolo:'This is Jness', breve:'This is Jness', chi:'La playlist di Jness su Spotify', url:PLAYLIST_JNESS, cover:coverSp(PLAYLIST_JNESS), colore:'b' },
   { titolo:ALBUM.titolo, breve:ALBUM.titolo, chi:`${ALBUM.artista}, ${ALBUM.tipo.toLowerCase()} di ${ALBUM.tracce.length} brani`, url:ALBUM.url, cover:coverSp(ALBUM.url), colore:'c' },
+  { titolo:'Yes Broder', breve:'Yes Broder', chi:'Demos One, ottobre 2026', url:ytLink('W9H_Wa830c8'), yt:'W9H_Wa830c8', cover:'img/r-d-nome.webp', colore:'' },
+  { titolo:'Cammino (passi)', breve:'Cammino', chi:'Klefyl, novembre 2026', url:ytLink('suvm0-bA5aY'), yt:'suvm0-bA5aY', cover:'img/r-cammino.webp', colore:'b' },
   ...(PROVA ? [{ titolo:'Disco di prova', breve:'Prova audio', chi:'Base generata solo per questa anteprima, non è un brano YKTS', url:'', cover:'img/icona.png', audio:'audio/prova.wav', giro:true, colore:'' }] : [])
 ];
 
@@ -421,6 +429,41 @@ function spAvvia(d){
   }).catch(() => { spPronto = false; spBloccato(); });
 }
 
+/* --- player di YouTube (youtube-nocookie): per i brani che non sono su Spotify, si carica solo quando premi --- */
+let ytApi=null, ytCtrl=null, ytPronto=false, ytId='', ytAttesa=0;
+const ytCarica = () => ytApi || (ytApi = new Promise((ok,ko) => {
+  if(window.YT && window.YT.Player) return ok();
+  const t = setTimeout(() => { ytApi = null; ko(); }, 8000);
+  window.onYouTubeIframeAPIReady = () => { clearTimeout(t); ok(); };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
+  s.onerror = () => { clearTimeout(t); ytApi = null; ko(); }; document.body.appendChild(s);
+}));
+function ytSuggerisci(){ clearTimeout(ytAttesa); ytAttesa = setTimeout(() => { if(disco && disco.yt && ytCtrl && !ytPronto && ytCtrl.getPlayerState && ytCtrl.getPlayerState()!==1 && ytCtrl.getPlayerState()!==3) stato('Se non parte da solo, premi play nel video qui sotto.'); }, 3500); }
+function ytAvvia(d){
+  if(ytPronto) return;
+  if(ytCtrl){
+    if(ytId!==d.yt){ ytId = d.yt; ytCtrl.loadVideoById(d.yt); }
+    else if(ytCtrl.getPlayerState()===1) ytCtrl.pauseVideo(); else ytCtrl.playVideo();
+    ytSuggerisci(); return;
+  }
+  ytPronto = true; stato('Carico il video di YouTube…');
+  ytCarica().then(() => {
+    const el = document.createElement('div'); $('#spazio-yt').replaceChildren(el);
+    if(!disco || !disco.yt){ ytPronto = false; $('#spazio-yt').replaceChildren(); return; }
+    ytId = disco.yt;
+    ytCtrl = new YT.Player(el, { host:'https://www.youtube-nocookie.com', videoId:ytId, width:'100%', height:'100%',
+      playerVars:{ playsinline:1, rel:0, modestbranding:1, autoplay:1 },
+      events:{
+        onReady:() => { ytPronto = false; stato('');
+          if(!disco || !disco.yt){ try{ ytCtrl.pauseVideo(); }catch(e){} return; }
+          if(disco.yt!==ytId){ ytId = disco.yt; try{ ytCtrl.loadVideoById(ytId); }catch(e){} } else { try{ ytCtrl.playVideo(); }catch(e){} }
+          ytSuggerisci(); },
+        onStateChange:e => { if(!disco || disco.yt!==ytId) return; if(!drag) suGiri(e.data===1 || e.data===3); if(e.data===1) stato(''); },
+        onError:e => { console.warn('YouTube, errore', e && e.data); ytPronto = false; stato('Il video non si carica. Usa “Guarda su YouTube”.'); suGiri(false); }
+      } });
+  }).catch(() => { ytPronto = false; stato('Il player di YouTube non si carica. Usa “Guarda su YouTube”.'); });
+}
+
 /* --- comandi --- */
 function premi(){
   const d = disco;
@@ -430,6 +473,7 @@ function premi(){
     nastro.carica(d.audio).then(() => { if(disco!==d) return; nastro.suona(); suGiri(true); stato('Trascina il disco per scorrere e graffiare.'); }).catch(() => stato('Il file non si carica, riprova.'));
     return;
   }
+  if(d.yt){ ytAvvia(d); return; }
   spAvvia(d);
 }
 function metti(d, suonaSubito){
@@ -438,15 +482,18 @@ function metti(d, suonaSubito){
   const applica = () => { $('#etichetta').src = d.cover; };
   nastro.stacca(); suGiri(false); vel = 0;
   if(spCtrl && !spUltimo.pausa) spCtrl.c.pause();
+  if(ytCtrl && ytCtrl.pauseVideo){ try{ ytCtrl.pauseVideo(); }catch(e){} }
   disco = d; spUltimo = {pos:0,dur:0,pausa:true};
   if(calm || !seen) applica(); else { $('#flip').classList.add('turn'); setTimeout(() => { applica(); $('#flip').classList.remove('turn'); }, 250); }
   $('#ascolta').classList.remove('b','c'); if(d.colore) $('#ascolta').classList.add(d.colore);
   $('#s-titolo').textContent = d.titolo; $('#s-chi').textContent = d.chi;
   $('#fuori').hidden = !d.url; if(d.url) $('#fuori').href = d.url;
-  $('#s-barra').hidden = !d.audio; $('#spazio').hidden = !!d.audio;
-  stato(d.url && !spCtrl ? 'Il player è di Spotify: si collega ai suoi server, cookie compresi, solo quando premi.' : '');
+  $('#fuori').textContent = d.yt ? 'Guarda su YouTube' : 'Apri su Spotify';
+  $('#s-barra').hidden = !d.audio; $('#spazio').hidden = !!d.audio || !!d.yt; $('#spazio-yt').hidden = !d.yt;
+  stato(d.yt ? (ytCtrl ? '' : 'Il video è di YouTube: si collega ai suoi server solo quando premi.') : d.url && !spCtrl ? 'Il player è di Spotify: si collega ai suoi server, cookie compresi, solo quando premi.' : '');
   $('#buste').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', EVIDENZA[b.dataset.i]===d));
   if(suonaSubito) premi();
+  else if(d.yt && ytCtrl && !ytPronto && ytId!==d.yt){ ytId = d.yt; ytCtrl.cueVideoById(d.yt); }
   else if(spCtrl && spUri(d.url)){ const u = spUri(d.url).uri; spCtrl.uri = u; spCtrl.c.loadUri(u); }
 }
 $('#vai').onclick = premi;
@@ -479,6 +526,7 @@ const molla = tocco => {
   if(!drag) return; const g = drag; drag = null;
   if(g.preso) nastro.lascia();
   if(tocco && g.moved<8) premi();
+  else if(disco.yt){ if(ytCtrl && ytCtrl.getCurrentTime && g.moved>=8 && playing) ytCtrl.seekTo(Math.max(0, ytCtrl.getCurrentTime() + g.giro/GIRI), true); }
   else if(!disco.audio && spCtrl && !spUltimo.pausa && g.moved>=8) spCtrl.c.seek(Math.max(0, Math.round(spUltimo.pos + g.giro/GIRI)));
   wake();
 };
@@ -509,7 +557,7 @@ function musica(){
     if(v.sp) el.type = 'button'; else { el.href = v.url; el.target = '_blank'; el.rel = 'noopener'; }
     el.innerHTML = `<span class="quadro">${v.img?`<img class="cover" src="${v.img}" alt="" loading="lazy" decoding="async">`:`<span class="cover typo" style="--c:${COLORI[i%3]}">${v.titolo}</span>`}${v.sp?'<i aria-hidden="true"></i>':''}</span><strong>${v.titolo}</strong><span>${v.sotto}</span><span class="dove">${v.dove}${v.dove?', ':''}${v.sp?'sul piatto':piattaforma(v.url)}</span>`;
     if(v.sp) el.onclick = () => {
-      const gia = EVIDENZA.find(d => d.url && spUri(d.url).id===v.sp.id);
+      const gia = EVIDENZA.find(d => d.url && spUri(d.url) && spUri(d.url).id===v.sp.id);
       metti(gia || { titolo:v.titolo, chi:v.sotto, url:v.url, cover:coverSp(v.url), colore:'' }, true);
       $('#ascolta').scrollIntoView({block:'start', behavior: calm?'instant':'smooth'});
     };
