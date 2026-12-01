@@ -1008,7 +1008,7 @@ $('#cal').innerHTML = prossima<0
       if(!visibile(i)) return '';
       const stato = i===prossima ? 'next' : (i<prossima ? 'past' : '');
       const fuoriGiorno = giornoDi(e.data,{weekday:'long'}).toLowerCase()!==CYPHER.giorno.toLowerCase();
-      const dettagli = [fuoriGiorno?`di ${giornoDi(e.data,{weekday:'long'})}`:'', e.modalita, e.iscrizione].filter(Boolean).join(', ');
+      const dettagli = [e.modalita, e.iscrizione].filter(Boolean).join(', ');
       return `<li class="${stato}"${stato==='next'?' aria-current="date"':''}><b>${e.n}</b><div><strong>${breve(e.data)}, ${CYPHER.ora}</strong>${dettagli?`<span>${dettagli}</span>`:''}</div></li>`;
     }).join('')}${altre(CYPHER.edizioni.filter((e,i) => !visibile(i) && e.data>=oggi))}</ol>`;
 const locandine = (id, lista) => {
