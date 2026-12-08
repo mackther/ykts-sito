@@ -584,3 +584,6 @@ body.sub #cypher{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vma
 
 /* v8f: riga privacy nel footer */
 footer small.priv{margin-top:8px;max-width:34em;margin-left:auto;margin-right:auto;font-size:11.5px;line-height:1.45;color:#6f6f6f}
+
+.v-info a.ig-nome{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.v-info a.ig-nome:focus-visible{outline:2px solid #fff;outline-offset:2px}
