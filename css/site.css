@@ -581,3 +581,6 @@ body.sub #cypher{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vma
 .cal .pt.primo b,.cal .pt.primo em{color:var(--red)}
 .cal .class small{display:block;margin:10px 8px 4px;font-size:12px;color:#888}
 @media(min-width:900px){.cal .pt{grid-template-columns:52px minmax(0,1fr) auto;padding:10px}.cal .pt strong{font-size:32px}.cal .pt b{font-size:34px}.cal .pt em{font-size:32px}}
+
+/* v8f: riga privacy nel footer */
+footer small.priv{margin-top:8px;max-width:34em;margin-left:auto;margin-right:auto;font-size:11.5px;line-height:1.45;color:#6f6f6f}
