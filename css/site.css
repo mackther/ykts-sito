@@ -518,3 +518,66 @@ body.sub #cypher{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vma
 /* giradischi: video YouTube sotto il disco */
 #spazio-yt{margin-top:14px}
 #spazio-yt iframe{display:block;border:0;border-radius:12px;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+
+/* Live: banner del prossimo evento in evidenza */
+.arrivo li.evidenza{display:block;border:0;padding:0;margin:0 0 14px}
+.arrivo .banner{display:flex;flex-direction:column;gap:6px;background:var(--red);color:#000;text-decoration:none;padding:20px 18px 22px}
+.arrivo .banner .tag{align-self:flex-start;background:#000;color:#fff;padding:5px 9px;font:600 12px/1 var(--body)}
+.arrivo .banner strong{font:400 clamp(46px,14vw,84px)/.92 var(--display);text-transform:uppercase;margin-top:12px}
+.arrivo .banner .dove{font:700 15px/1.3 var(--body)}
+.arrivo .banner .orari{display:grid;gap:4px;margin-top:10px;border-top:2px solid #000;padding-top:10px}
+.arrivo .banner .orari span{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:baseline;font:600 14.5px/1.3 var(--body)}
+.arrivo .banner .orari b{font:400 24px/1 var(--display)}
+.arrivo .banner .ospite{font:700 14px/1.3 var(--body);margin-top:8px}
+.arrivo .banner .vai{align-self:flex-start;margin-top:12px;font:700 13.5px/1 var(--body);text-decoration:underline;text-underline-offset:3px}
+
+/* v8c: banner con locandina, testo del collettivo */
+.arrivo .banner .live{display:block;font-family:var(--body,inherit);font-weight:700;font-size:clamp(18px,4.6vw,24px);margin-top:12px;line-height:1.2}
+.arrivo .banner .poster{display:block;width:min(100%,420px);height:auto;margin:16px 0 4px;border:2px solid #000}
+@media(min-width:760px){.arrivo .banner{display:grid;grid-template-columns:1fr 300px;column-gap:28px;align-items:start}
+  .arrivo .banner>*{grid-column:1}.arrivo .banner .poster{grid-column:2;grid-row:1/8;width:100%;margin:0}}
+.testo{max-width:36em;margin:0;padding:22px 0 28px}
+.testo p{font-size:clamp(17px,4.4vw,20px);line-height:1.55;margin:0 0 1em}
+.testo p.lead{font-size:clamp(24px,6.4vw,34px);line-height:1.2;font-weight:700;margin-bottom:.8em}
+
+/* v8d: Novità in schede ordinate (miniatura + testo), Collettivo a due colonne su desktop */
+.nv-side{display:grid;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;margin:0;padding:0;gap:10px}
+.nv.lato{display:grid;grid-template-columns:108px minmax(0,1fr);gap:0;padding:0;min-height:112px;justify-content:normal;align-items:stretch;background:#161616}
+.nv.lato::after{display:none}
+.nv.lato .th{position:relative;display:block;overflow:hidden;background:#222}
+.nv.lato .th img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.nv.lato .tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:12px 14px;min-width:0}
+.nv.lato .tag{margin:0;font-size:13px;padding:5px 8px}
+.nv.lato h3{font-size:clamp(24px,6.6vw,30px);line-height:1}
+.nv.lato p{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nv.rossa.lato{background:var(--red)}
+.nv.rossa.lato .th{background:rgba(0,0,0,.14)}
+.nv.rossa.lato .q{position:absolute;inset:0;z-index:0;translate:none;display:grid;place-items:center;font-size:84px;color:rgba(0,0,0,.5)}
+@media(min-width:900px){
+  .nv-side{grid-template-rows:repeat(3,1fr);gap:12px}
+  .nv.lato{grid-template-columns:150px minmax(0,1fr)}
+  .nv-side .nv.lato{padding:0}
+  .nv.lato .tx{padding:14px 20px;gap:8px}
+  .nv.lato h3,.nv-side .nv.lato h3{font-size:clamp(26px,2.6vw,36px)}
+  .nv.lato p{font-size:13.5px}
+  .nv.rossa.lato .q{font-size:110px}
+  /* collettivo: testo a sinistra, foto a destra */
+  body.sub #collettivo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;grid-template-areas:"t t" "x w" "x c";align-items:start}
+  body.sub #collettivo .big{grid-area:t;justify-self:start;margin:0 0 30px;text-align:left}
+  #collettivo .testo{grid-area:x;position:sticky;top:40px;padding:0;max-width:none}
+  #collettivo .testo p.lead{font-size:clamp(26px,2.5vw,32px)}
+  #collettivo .wall{grid-area:w;columns:2;column-gap:10px}
+  #collettivo .credito{grid-area:c}
+}
+
+/* v8e: classifica del campionato dentro il riquadro delle date */
+.cal .class{margin-top:22px;padding-top:16px;border-top:2px solid #333}
+.cal .class h4{font:400 clamp(26px,7vw,34px)/1.1 var(--hand);color:#ff7a70;transform:rotate(-2deg);transform-origin:left center;margin:0 0 8px}
+.cal .pt{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 8px;border-top:1px solid #2a2a2a}
+.cal .pt b{font:400 30px/1 var(--display);color:#777}
+.cal .pt strong{font:400 clamp(24px,6.4vw,30px)/1.1 var(--display);text-transform:uppercase}
+.cal .pt span{font-size:13px;color:#bbb;text-align:right}
+.cal .pt em{font:400 28px/1 var(--display);font-style:normal;color:#fff}
+.cal .pt.primo b,.cal .pt.primo em{color:var(--red)}
+.cal .class small{display:block;margin:10px 8px 4px;font-size:12px;color:#888}
+@media(min-width:900px){.cal .pt{grid-template-columns:52px minmax(0,1fr) auto;padding:10px}.cal .pt strong{font-size:32px}.cal .pt b{font-size:34px}.cal .pt em{font-size:32px}}
