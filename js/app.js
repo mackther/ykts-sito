@@ -132,7 +132,7 @@ const DROPS = [
     { nome:"Box logo", opzioni:[["Maglia",["nera","bianca"]]], esauriti:[],
       taglie:{ "nera":{M:2,L:2,XL:1}, "bianca":{S:1,M:2,L:2} },
       foto:{ "nera":["box-nera-1"], "bianca":["box-bianca-1","box-bianca-2"] } },
-    { nome:"Maxi grafica", opzioni:[["Maglia",["nera","bianca"]]], esauriti:[],
+    { nome:"Maxi grafica", grafica:"@dise.ise", opzioni:[["Maglia",["nera","bianca"]]], esauriti:[],
       taglie:{ "nera":{L:2,XL:2}, "bianca":{M:1,L:2,XL:1} },
       foto:{ "nera":["maxi-nera-fronte"], "bianca":["maxi-bianca-retro","maxi-bianca-fronte"] } }
   ]},
@@ -176,6 +176,7 @@ const APERTURA = [
    ===================================================================== */
 const $ = s => document.querySelector(s) || VUOTO;
 const ext = 'target="_blank" rel="noopener"';
+const IGTESTO = t => t.replace(/@([A-Za-z0-9_.]*[A-Za-z0-9_])/g, (m, u) => `<a class="ig-nome" href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">${m}</a>`);
 const IG = id => `https://www.instagram.com/p/${id}/`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const chi = a => a.map(k => ARTISTI[k].nome).join(' e ');
@@ -309,6 +310,7 @@ function apriProdotto(drop, p, key){
         ${p.opzioni.map(([nome,valori],o) => `<div class="chips" role="group" aria-label="${nome}">${valori.map(v => `<button type="button" data-o="${o}" data-v="${v}" aria-pressed="${scelta[o]===v}">${nome} ${v}</button>`).join('')}</div>`).join('')}
         ${fuori || !p.taglie || TAGLIE_PROVVISORIE ? '' : `<ul class="taglie" aria-label="Taglie">${MISURE.map(m => `<li class="${ci.includes(m)?'':'no'}">${m}<span class="sr">${ci.includes(m)?' disponibile':' non disponibile'}</span></li>`).join('')}</ul>
         <p class="nota">Si prende solo dal vivo.</p>`}${!fuori && TAGLIE_PROVVISORIE ? '<p class="nota">Chiedici le taglie rimaste. Si prende solo dal vivo.</p>' : ''}
+        ${p.grafica ? `<p class="nota">Grafica di ${IGTESTO(p.grafica)}</p>` : ''}
         ${fuori ? '' : `<a class="btn" href="${DM}" ${ext}>Chiedi la tua taglia</a>`}`;
       box.querySelectorAll('.chips button').forEach(b => b.onclick = () => {
         scelta[b.dataset.o] = b.dataset.v; draw(); vfill(foto());
@@ -344,7 +346,7 @@ DROPS.filter(d => d.stato==='soldout').forEach(drop => drop.prodotti.forEach(p =
   const k = Object.keys(p.foto)[0];
   voceArchivio(p.foto[k][0], drop.nome, drop.quando, () => apriProdotto(drop, p, k));
 }));
-ARCHIVIO.forEach(v => voceArchivio(v.foto[0][0], v.nome, v.quando, () => vopen(v.foto, 0, box => { box.innerHTML = `<h3>${v.nome}</h3><p>${v.storia}</p>`; })));
+ARCHIVIO.forEach(v => voceArchivio(v.foto[0][0], v.nome, v.quando, () => vopen(v.foto, 0, box => { box.innerHTML = `<h3>${v.nome}</h3><p>${IGTESTO(v.storia)}</p>`; })));
 
 /* =====================================================================
    ASCOLTA: giradischi (file audio proprio oppure player di Spotify)
