@@ -60,6 +60,8 @@ const USCITE = [
 /* GEENOCYPHER: si annunciano 5 edizioni alla volta.
    annunciato:false mostra solo la data della prima; con true compaiono tutte.
    modalita e iscrizione: scrivile tra le virgolette quando sono decise. */
+/* CLASSIFICA del campionato GeenoCypher: nome e punti. Si aggiorna a mano dopo ogni edizione. Per nasconderla: const CLASSIFICA = null; */
+const CLASSIFICA = { aggiornata:"2026-12-08", punti:[["Slender",3],["Jness",2],["Coma",1],["Big Lello",1]] };
 const CYPHER = {
   giorno:"Giovedì", ora:"20:30", luogo:"Colibrì, Fasano",
   programma:"Dicembre", frase:"5 edizioni, un solo campionato", annunciato:true,
@@ -92,10 +94,13 @@ const LIVE = [
     galleria:[["ev-putignano-1","Art in Progress, Putignano, foto 1","h"],["ev-putignano-2","Art in Progress, Putignano, foto 2","h"],["ev-putignano-3","Art in Progress, Putignano, foto 3","h"],["ev-putignano-4","Art in Progress, Putignano, foto 4","h"],["ev-putignano-5","Art in Progress, Putignano, foto 5","h"]] },
   { data:"2026-05-25", nome:"Giornata dell’Arte", dove:"Monopoli",                ig:"DX9FQpgKaWt",
     galleria:[["ev-monopoli-1","Giornata dell’Arte, Monopoli, foto 1","h"],["ev-monopoli-2","Giornata dell’Arte, Monopoli, foto 2","v"],["ev-monopoli-3","Giornata dell’Arte, Monopoli, foto 3","h"],["ev-monopoli-4","Giornata dell’Arte, Monopoli, foto 4","v"],["ev-monopoli-5","Giornata dell’Arte, Monopoli, foto 5","v"],["ev-monopoli-6","Giornata dell’Arte, Monopoli, foto 6","v"]] },
-  { data:"2026-07-04", nome:"Strada Chiusa", dove:"Via Monteschiavo, Acquaviva delle Fonti", ig:"", top:true,
-    nota:"Tredicesima edizione. Jness sul palco alle 20:30, prima di Havoc dei Mobb Deep", scheda:"https://stradachiusa.it/strada-chiusa-2026/" },
+  { data:"2026-07-04", nome:"Strada Chiusa", dove:"Via Monteschiavo, Acquaviva delle Fonti", ig:"DabFcSbDhyV", top:true, credito:"MacroLab Productions",
+    nota:"Tredicesima edizione, con Havoc dei Mobb Deep. C’eravamo anche noi",
+    galleria:[["sc-2","Strada Chiusa, Acquaviva delle Fonti: sul palco davanti al pubblico","h"],["sc-4","Strada Chiusa: dal palco, con la consolle","h"],["sc-1","Strada Chiusa: al microfono","h"],["sc-3","Strada Chiusa: di profilo al microfono","h"],["sc-5","Strada Chiusa: foto di gruppo","h"],["sc-6","Strada Chiusa: sul palco, di spalle","h"]] },
   { data:"2026-07-30", nome:"Un anno di GeenoCypher", dove:"Palazzetto dello Sport, Fasano", ig:"DbqE6vdqCDq", top:true, credito:"Mauro Di Bari",
     galleria:[["anno-1","Un anno di GeenoCypher: al microfono davanti al pubblico","v"],["anno-2","Un anno di GeenoCypher: mani alzate tra il pubblico","v"],["anno-3","Un anno di GeenoCypher: il cerchio intorno al microfono","v"],["anno-4","Un anno di GeenoCypher: in consolle","v"]] },
+  { data:"2026-12-12", nome:"All Rightz Jam", dove:"Gremium MC, Via D’Arignano 3/B, Foggia. Dalle 17:00", ig:"DgLFip8EaDA", top:true, evidenza:true, img:"ev-allrightz-n", pos:"100% 40%", poster:"ev-allrightz",
+    nota:"YKTS live con Jness e Demos One. Ospite da New York: Afu‑Ra", breve:"Gremium MC, Foggia. Live con Jness e Demos One", ospite:"Ospite da New York: Afu‑Ra" },
   { data:"2027-01-04", nome:"YKTS Live",          dove:"Kambusa, Monopoli",       ig:"" }
 ];
 
@@ -206,6 +211,11 @@ const eventi = LIVE.concat(CYPHER.edizioni.map((e,i) => ({...e,i})).filter(e => 
   .sort((a,b) => a.data.localeCompare(b.data));
 const primoFuturo = eventi.findIndex(e => e.data>=oggi);
 $('#arrivo').innerHTML = eventi.filter(e => e.data>=oggi && !/cypher/i.test(e.nome)).map(e => { const d = parti(e.data);
+  if(e.evidenza){ const g = giornoDi(e.data,{weekday:'long',day:'numeric',month:'long'}); const quando = e.data===oggi ? 'Stasera' : g[0].toUpperCase()+g.slice(1);
+    return `<li class="evidenza"><a class="banner" href="${IG(e.ig)}" ${ext}><span class="tag">${quando}</span><strong>${e.nome}</strong><span class="dove">${e.dove}</span>`
+      + `<span class="live">YKTS live con Jness e Demos One</span>`
+      + (e.ospite ? `<span class="ospite">${e.ospite}</span>` : '')
+      + `<img class="poster" src="img/${e.poster}.webp" alt="Locandina di ${e.nome}, 12 dicembre 2026, Foggia" loading="lazy"><span class="vai">Il post dell’evento</span></a></li>`; }
   return `<li><time datetime="${e.data}"><b>${d.g}</b><span>${d.m}${d.a!==oggi.slice(0,4)?` ${d.a}`:''}</span></time><div><strong>${e.data===oggi?'Stasera: ':''}${e.nome}</strong><small>${[e.dove,e.nota].filter(Boolean).join('. ')}</small></div></li>`; }).join('')
   || '<li><time></time><div><strong>Nuove date in arrivo</strong></div></li>';
 const passati = eventi.filter(e => e.data<oggi && (e.galleria || e.scheda) && !/cypher/i.test(e.nome)).reverse();
@@ -584,6 +594,9 @@ musica();
 $('#quando').textContent = `${CYPHER.giorno} ${CYPHER.ora}`;
 $('#dove').textContent = CYPHER.luogo;
 const altre = l => l.length ? `<li class="altre"><b>+${l.length}</b><div><strong>${l.length>1?`Dalla ${l[0].n} alla ${l[l.length-1].n}`:`La ${l[0].n}`}</strong><span>le date escono con il programma</span></div></li>` : '';
+const classificaHtml = () => { if(!CLASSIFICA) return '';
+  const l = [...CLASSIFICA.punti].sort((a,b) => b[1]-a[1]); let pos = 0;
+  return `<div class="class"><h4>Classifica</h4>${l.map(([n,p],i) => { if(i===0 || p<l[i-1][1]) pos = i+1; return `<div class="pt${pos===1?' primo':''}"><b>${pos}</b><strong>${n}</strong><span><em>${p}</em> ${p===1?'punto':'punti'}</span></div>`; }).join('')}<small>Aggiornata all’${giornoDi(CLASSIFICA.aggiornata,{day:'numeric',month:'long'})}</small></div>`; };
 $('#cal').innerHTML = prossima<0
   ? `<h3>Programma</h3><p>le prossime date stanno arrivando</p>`
   : `<h3>${CYPHER.programma}</h3>${CYPHER.frase?`<p>${CYPHER.frase}</p>`:''}<ol>${CYPHER.edizioni.map((e,i) => {
@@ -592,7 +605,7 @@ $('#cal').innerHTML = prossima<0
       const fuoriGiorno = giornoDi(e.data,{weekday:'long'}).toLowerCase()!==CYPHER.giorno.toLowerCase();
       const dettagli = [e.modalita, e.iscrizione].filter(Boolean).join(', ');
       return `<li class="${stato}"${stato==='next'?' aria-current="date"':''}><b>${e.n}</b><div><strong>${breve(e.data)}, ${CYPHER.ora}</strong>${dettagli?`<span>${dettagli}</span>`:''}</div></li>`;
-    }).join('')}${altre(CYPHER.edizioni.filter((e,i) => !visibile(i) && e.data>=oggi))}</ol>`;
+    }).join('')}${altre(CYPHER.edizioni.filter((e,i) => !visibile(i) && e.data>=oggi))}</ol>${classificaHtml()}`;
 const locandine = (id, lista) => {
   $(id).innerHTML = lista.map(([f,a]) => `<button type="button" aria-label="Ingrandisci: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy" decoding="async"></button>`).join('');
   $(id).querySelectorAll('button').forEach((b,i) => b.onclick = () => vopen(lista, i));
@@ -619,10 +632,14 @@ const NOVITA = [
     if(n.tipo==='cypher'){ const e = CYPHER.edizioni[prossima]; if(!e) return null;
       return { tag:dEsteso(e.data).replace(/^./, c => c.toUpperCase()), titolo:`GeenoCypher ${e.n}`, testo:[`Ore ${CYPHER.ora}`, CYPHER.luogo, e.modalita, e.iscrizione].filter(Boolean).join(', '), link:'cypher', img:'anno-2', pos:'50% 22%' }; }
     if(n.tipo==='live'){ const e = eventi.find(x => x.data>=oggi && !/cypher/i.test(x.nome)); if(!e) return null;
-      return { tag:dEsteso(e.data).replace(/^./, c => c.toUpperCase()), titolo:e.nome, testo:[e.dove, e.nota].filter(Boolean).join('. '), link:'live', img:'ev-kambusa-1', pos:'50% 40%' }; }
+      return { tag:dEsteso(e.data).replace(/^./, c => c.toUpperCase()), titolo:e.nome, testo:e.breve||[e.dove, e.nota].filter(Boolean).join('. '), link:'live', img:e.img||'ev-kambusa-1', pos:e.pos||'50% 40%' }; }
     if(n.tipo==='uscita'){ const [t,chi,quando,slug] = USCITE[0]; return { tag:'Ultima uscita', titolo:t, testo:`${chi.map(k => ARTISTI[k] ? ARTISTI[k].nome : k).join(', ')}, ${quando}`, link:'musica', img:`r-${slug}`, pos:'50% 50%' }; }
     return n; }).filter(Boolean);
-  const carta = (n, grande) => `<a class="nv${grande?' grande':''}${n.colore==='red'?' rossa':''}" href="${PG(n.link)}">${n.img?`<img src="img/${n.img}.webp" alt="" loading="${grande?'eager':'lazy'}" style="object-position:${n.pos||'50% 50%'}">`:''}${n.colore==='red'?'<i class="q" aria-hidden="true">?</i>':''}<span class="tag">${n.tag}</span><h3>${n.titolo}</h3><p>${n.testo}</p></a>`;
+  const carta = (n, grande) => {
+    const cls = `nv${grande?' grande':' lato'}${n.colore==='red'?' rossa':''}`;
+    if(grande) return `<a class="${cls}" href="${PG(n.link)}">${n.img?`<img src="img/${n.img}.webp" alt="" loading="eager" style="object-position:${n.pos||'50% 50%'}">`:''}<span class="tag">${n.tag}</span><h3>${n.titolo}</h3><p>${n.testo}</p></a>`;
+    const th = n.colore==='red' ? '<i class="q" aria-hidden="true">?</i>' : (n.img ? `<img src="img/${n.img}.webp" alt="" loading="lazy" style="object-position:${n.pos||'50% 50%'}">` : '');
+    return `<a class="${cls}" href="${PG(n.link)}"><span class="th">${th}</span><div class="tx"><span class="tag">${n.tag}</span><h3>${n.titolo}</h3><p>${n.testo}</p></div></a>`; };
   $('#nv-main').innerHTML = voci[0] ? carta(voci[0], true) : '';
   $('#nv-side').innerHTML = voci.slice(1).map(n => carta(n, false)).join('');
   if(!voci.length) $('#novita').remove();
