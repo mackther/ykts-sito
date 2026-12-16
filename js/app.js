@@ -61,7 +61,7 @@ const USCITE = [
    annunciato:false mostra solo la data della prima; con true compaiono tutte.
    modalita e iscrizione: scrivile tra le virgolette quando sono decise. */
 /* CLASSIFICA del campionato GeenoCypher: nome e punti. Si aggiorna a mano dopo ogni edizione. Per nasconderla: const CLASSIFICA = null; */
-const CLASSIFICA = { aggiornata:"2026-12-08", punti:[["Slender",3],["Jness",2],["Coma",1],["Big Lello",1]] };
+const CLASSIFICA = { aggiornata:"2026-12-16", punti:[["Jness",5],["Slender",5],["Coma",2],["Big Lello",2]] };
 const CYPHER = {
   giorno:"Giovedì", ora:"20:30", luogo:"Colibrì, Fasano",
   programma:"Dicembre", frase:"5 edizioni, un solo campionato", annunciato:true,
@@ -598,7 +598,7 @@ $('#dove').textContent = CYPHER.luogo;
 const altre = l => l.length ? `<li class="altre"><b>+${l.length}</b><div><strong>${l.length>1?`Dalla ${l[0].n} alla ${l[l.length-1].n}`:`La ${l[0].n}`}</strong><span>le date escono con il programma</span></div></li>` : '';
 const classificaHtml = () => { if(!CLASSIFICA) return '';
   const l = [...CLASSIFICA.punti].sort((a,b) => b[1]-a[1]); let pos = 0;
-  return `<div class="class"><h4>Classifica</h4>${l.map(([n,p],i) => { if(i===0 || p<l[i-1][1]) pos = i+1; return `<div class="pt${pos===1?' primo':''}"><b>${pos}</b><strong>${n}</strong><span><em>${p}</em> ${p===1?'punto':'punti'}</span></div>`; }).join('')}<small>Aggiornata all’${giornoDi(CLASSIFICA.aggiornata,{day:'numeric',month:'long'})}</small></div>`; };
+  return `<div class="class"><h4>Classifica</h4>${l.map(([n,p],i) => { if(i===0 || p<l[i-1][1]) pos = i+1; return `<div class="pt${pos===1?' primo':''}"><b>${pos}</b><strong>${n}</strong><span><em>${p}</em> ${p===1?'punto':'punti'}</span></div>`; }).join('')}<small>Aggiornata ${(g => (/^(8|11|18)\b/.test(g) ? 'all’' : 'al ') + g)(giornoDi(CLASSIFICA.aggiornata,{day:'numeric',month:'long'}))}</small></div>`; };
 $('#cal').innerHTML = prossima<0
   ? `<h3>Programma</h3><p>le prossime date stanno arrivando</p>`
   : `<h3>${CYPHER.programma}</h3>${CYPHER.frase?`<p>${CYPHER.frase}</p>`:''}<ol>${CYPHER.edizioni.map((e,i) => {
