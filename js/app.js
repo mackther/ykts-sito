@@ -26,6 +26,7 @@ const SP = id => `https://open.spotify.com/intl-it/album/${id}`;
 const ytLink = id => `https://www.youtube.com/watch?v=${id}`;
 const PL = id => `https://www.youtube.com/playlist?list=${id}`;
 const USCITE = [
+  ["Step In",                 ["jness","ghost"],  "dic 2026","step-in",      "stepin",      SP("1AnhTn9vgegADghbUXorig")],
   ["Cammino (passi)",        ["klefyl"],         "nov 2026","cammino",      "DgC3QMeBc7E", ytLink("suvm0-bA5aY")],
   ["Pecc’ BlaBla",           ["jness"],          "ott 2026","pecc",         "DfFENhUT75p", ytLink("YAVmYz-UAE0")],
   ["Yes Broder",             ["demos"],          "ott 2026","d-nome",       "DeeVV9Qh7l3", ytLink("W9H_Wa830c8")],
@@ -117,7 +118,7 @@ const ARTISTI = {
   lello:  { nome:"Big Lello", link:[["Instagram",IGP("biglello.ykts")]] },
   myki:   { nome:"mickk",     link:[["Instagram",IGP("miky_ciampi")],["Spotify","https://open.spotify.com/intl-it/artist/03VRBPZbPSTWpbd4NmPSvI"]], produzioni:["DgC3QMeBc7E","DfFENhUT75p","DeeVV9Qh7l3","Dd6SNoRhiTZ","album","DZNRuG0oy9h","DWoOZm7xv26"] },
   sgabbo: { nome:"sgabbo",    link:[["Instagram",IGP("sgabbo__")],["Spotify","https://open.spotify.com/intl-it/artist/1LBpn6jeva6rWsEsn6QwnH"]], produzioni:["DgC3QMeBc7E","DfFENhUT75p","DeeVV9Qh7l3","Dd6SNoRhiTZ","album","DZNRuG0oy9h","DWoOZm7xv26"] },
-  ghost:  { nome:"Ghost",     nota:"Ghost aka Steeni, DJ e producer di Alien Army. Due volte campione italiano DMC e IDA.", link:[["Instagram",IGP("djghost_pvm")],["Spotify","https://open.spotify.com/intl-it/artist/6ztRFZRLvogVldoYGP8PGO"]], produzioni:["focus","DZZm9w_jG3k","DYmScoIsj9q","DYCWMjbxBFl"] }
+  ghost:  { nome:"Ghost",     nota:"Ghost aka Steeni, DJ e producer di Alien Army. Due volte campione italiano DMC e IDA.", link:[["Instagram",IGP("djghost_pvm")],["Spotify","https://open.spotify.com/intl-it/artist/6ztRFZRLvogVldoYGP8PGO"]], produzioni:["stepin","focus","DZZm9w_jG3k","DYmScoIsj9q","DYCWMjbxBFl"] }
 };
 const CANTANTI = ["jness","demos","klefyl","lello"], PRODUTTORI = ["ghost","myki","sgabbo"];
 
@@ -354,7 +355,7 @@ ARCHIVIO.forEach(v => voceArchivio(v.foto[0][0], v.nome, v.quando, () => vopen(v
 const spUri = url => { const m = (url||'').match(/(track|album|playlist)\/([A-Za-z0-9]+)/); return m && url.includes('spotify') ? { uri:`spotify:${m[1]}:${m[2]}`, id:m[2] } : null; };
 const coverSp = url => `img/sp-${spUri(url).id}.webp`;
 const EVIDENZA = [
-  { titolo:ALBUM.titolo, breve:ALBUM.titolo, chi:`${ALBUM.artista}, ${ALBUM.tipo.toLowerCase()} di ${ALBUM.tracce.length} brani`, url:ALBUM.url, cover:coverSp(ALBUM.url), colore:'c' },
+  { titolo:'Step In', breve:'Step In', chi:'Jness e Dj Ghost aka Steeni, singolo, dicembre 2026', url:SP('1AnhTn9vgegADghbUXorig'), cover:'img/r-step-in.webp', colore:'c' },
   { titolo:'Yes Broder', breve:'Yes Broder', chi:'Demos One, ottobre 2026', url:ytLink('W9H_Wa830c8'), yt:'W9H_Wa830c8', cover:'img/r-d-nome.webp', colore:'' },
   { titolo:'Cammino (passi)', breve:'Cammino', chi:'Klefyl, novembre 2026', url:ytLink('suvm0-bA5aY'), yt:'suvm0-bA5aY', cover:'img/r-cammino.webp', colore:'b' },
   ...(PROVA ? [{ titolo:'Disco di prova', breve:'Prova audio', chi:'Base generata solo per questa anteprima, non è un brano YKTS', url:'', cover:'img/icona.png', audio:'audio/prova.wav', giro:true, colore:'' }] : [])
@@ -624,9 +625,9 @@ $('#nomi').innerHTML = `<section><h3>Artisti</h3>${CANTANTI.map(k => `<a href="$
    Con  fino:"AAAA-MM-GG"  una voce sparisce da sola dopo quella data. */
 const NOVITA = [
   { tipo:'cypher' },
-  { tag:'In arrivo', titolo:'Felpe a dicembre', testo:'Si prende solo dal vivo.', link:'merch', colore:'red' },
+  { tipo:'uscita' },
   { tipo:'live' },
-  { tipo:'uscita' }
+  { tag:'In arrivo', titolo:'Felpe a dicembre', testo:'Si prende solo dal vivo.', link:'merch', colore:'red' }
 ];
 {
   const dEsteso = iso => giornoDi(iso,{weekday:'long',day:'numeric',month:'long'});
