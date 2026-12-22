@@ -62,7 +62,7 @@ const USCITE = [
    annunciato:false mostra solo la data della prima; con true compaiono tutte.
    modalita e iscrizione: scrivile tra le virgolette quando sono decise. */
 /* CLASSIFICA del campionato GeenoCypher: nome e punti. Si aggiorna a mano dopo ogni edizione. Per nasconderla: const CLASSIFICA = null; */
-const CLASSIFICA = { aggiornata:"2026-12-16", punti:[["Jness",5],["Slender",5],["Coma",2],["Big Lello",2]] };
+const CLASSIFICA = { aggiornata:"2026-12-22", punti:[["Jness",6],["Slender",5],["Coma",5],["Big Lello",3],["Triste Vendetta",3],["Kim",2],["Strange",2],["Gootie",1],["Onest",1]] };
 const CYPHER = {
   giorno:"Giovedì", ora:"20:30", luogo:"Colibrì, Fasano",
   programma:"Dicembre", frase:"5 edizioni, un solo campionato", annunciato:true,
