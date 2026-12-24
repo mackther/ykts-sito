@@ -100,9 +100,11 @@ const LIVE = [
     galleria:[["sc-2","Strada Chiusa, Acquaviva delle Fonti: sul palco davanti al pubblico","h"],["sc-4","Strada Chiusa: dal palco, con la consolle","h"],["sc-1","Strada Chiusa: al microfono","h"],["sc-3","Strada Chiusa: di profilo al microfono","h"],["sc-5","Strada Chiusa: foto di gruppo","h"],["sc-6","Strada Chiusa: sul palco, di spalle","h"]] },
   { data:"2026-07-30", nome:"Un anno di GeenoCypher", dove:"Palazzetto dello Sport, Fasano", ig:"DbqE6vdqCDq", top:true, credito:"Mauro Di Bari",
     galleria:[["anno-1","Un anno di GeenoCypher: al microfono davanti al pubblico","v"],["anno-2","Un anno di GeenoCypher: mani alzate tra il pubblico","v"],["anno-3","Un anno di GeenoCypher: il cerchio intorno al microfono","v"],["anno-4","Un anno di GeenoCypher: in consolle","v"]] },
-  { data:"2026-12-12", nome:"All Rightz Jam", dove:"Gremium MC, Via D’Arignano 3/B, Foggia. Dalle 17:00", ig:"DgLFip8EaDA", top:true, evidenza:true, img:"ev-allrightz-n", pos:"100% 40%", poster:"ev-allrightz",
+  { data:"2026-12-12", nome:"All Rightz Jam", dove:"Gremium MC, Via D’Arignano 3/B, Foggia. Dalle 17:00", ig:"DgLFip8EaDA", top:true, evidenza:true, img:"ev-allrightz-n", pos:"100% 40%", poster:"ev-allrightz", riga:"YKTS live con Jness e Demos One", alt:"Locandina di All Rightz Jam, 12 dicembre 2026, Foggia",
     nota:"YKTS live con Jness e Demos One. Ospite da New York: Afu‑Ra", breve:"Gremium MC, Foggia. Live con Jness e Demos One", ospite:"Ospite da New York: Afu‑Ra" },
-  { data:"2027-01-04", nome:"YKTS Live",          dove:"Kambusa, Monopoli",       ig:"" }
+  { data:"2027-01-04", nome:"Live at Kambusa", dove:"Kambusa Rock Bar, Monopoli. Ore 21:00", luogo:"Kambusa Rock Bar, Monopoli", ora:"21:00", artisti:["Jness","Demos One","Klefyl"], ig:"", top:true, evidenza:true, img:"ev-kambusa-n", pos:"45% 30%", poster:"ev-kambusa-poster",
+    riga:"YKTS Live con Jness, Demos One e Klefyl", ospite:"Presentato da Karovan", breve:"Kambusa Rock Bar, Monopoli, ore 21:00. Jness, Demos One e Klefyl",
+    nota:"YKTS Live con Jness, Demos One e Klefyl. Presentato da Karovan", alt:"Locandina di YKTS Live at Kambusa Rock Bar, 4 gennaio 2027, ore 21:00, Monopoli: Jness, Demos One, Klefyl. Presentato da Karovan" }
 ];
 
 /* CONTATTI: BOOKING_MAIL vuota = il booking apre i messaggi di Instagram.
@@ -214,10 +216,10 @@ const eventi = LIVE.concat(CYPHER.edizioni.map((e,i) => ({...e,i})).filter(e => 
 const primoFuturo = eventi.findIndex(e => e.data>=oggi);
 $('#arrivo').innerHTML = eventi.filter(e => e.data>=oggi && !/cypher/i.test(e.nome)).map(e => { const d = parti(e.data);
   if(e.evidenza){ const g = giornoDi(e.data,{weekday:'long',day:'numeric',month:'long'}); const quando = e.data===oggi ? 'Stasera' : g[0].toUpperCase()+g.slice(1);
-    return `<li class="evidenza"><a class="banner" href="${IG(e.ig)}" ${ext}><span class="tag">${quando}</span><strong>${e.nome}</strong><span class="dove">${e.dove}</span>`
-      + `<span class="live">YKTS live con Jness e Demos One</span>`
+    return `<li class="evidenza"><a class="banner" href="${e.ig ? IG(e.ig) : "https://www.instagram.com/ykts_sistema/"}" ${ext}><span class="tag">${quando}${e.ora ? ", ore "+e.ora : ""}</span><strong>${e.nome}</strong><span class="dove">${e.luogo||e.dove}</span>`
+      + (e.artisti ? `<span class="artisti">${e.artisti.map(a => `<b>${a}</b>`).join("")}</span>` : `<span class="live">${e.riga||""}</span>`)
       + (e.ospite ? `<span class="ospite">${e.ospite}</span>` : '')
-      + `<img class="poster" src="img/${e.poster}.webp" alt="Locandina di ${e.nome}, 12 dicembre 2026, Foggia" loading="lazy"><span class="vai">Il post dell’evento</span></a></li>`; }
+      + `<img class="poster" src="img/${e.poster}.webp" alt="${e.alt||("Locandina di "+e.nome)}" loading="lazy"><span class="vai">${e.ig ? "Il post dell’evento" : "Aggiornamenti su Instagram"}</span></a></li>`; }
   return `<li><time datetime="${e.data}"><b>${d.g}</b><span>${d.m}${d.a!==oggi.slice(0,4)?` ${d.a}`:''}</span></time><div><strong>${e.data===oggi?'Stasera: ':''}${e.nome}</strong><small>${[e.dove,e.nota].filter(Boolean).join('. ')}</small></div></li>`; }).join('')
   || '<li><time></time><div><strong>Nuove date in arrivo</strong></div></li>';
 const passati = eventi.filter(e => e.data<oggi && (e.galleria || e.scheda) && !/cypher/i.test(e.nome)).reverse();
@@ -624,9 +626,9 @@ $('#nomi').innerHTML = `<section><h3>Artisti</h3>${CANTANTI.map(k => `<a href="$
    Le voci con tipo si compilano da sole (prossima serata, prossimo live, ultima uscita).
    Con  fino:"AAAA-MM-GG"  una voce sparisce da sola dopo quella data. */
 const NOVITA = [
+  { tipo:'live' },
   { tipo:'cypher' },
   { tipo:'uscita' },
-  { tipo:'live' },
   { tag:'In arrivo', titolo:'Felpe a dicembre', testo:'Si prende solo dal vivo.', link:'merch', colore:'red' }
 ];
 {
