@@ -587,3 +587,13 @@ footer small.priv{margin-top:8px;max-width:34em;margin-left:auto;margin-right:au
 
 .v-info a.ig-nome{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .v-info a.ig-nome:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* banner Live: titoli lunghi (Live at Kambusa) non devono spingere la locandina fuori dal riquadro */
+@media(min-width:760px){.arrivo .banner{grid-template-columns:minmax(0,1fr) 270px}.arrivo .banner strong{font-size:clamp(44px,5vw,66px);overflow-wrap:anywhere}}
+/* banner Live: testi piccoli più leggibili (orario nell'etichetta, scaletta a righe, pulsante per il link) */
+.arrivo .banner .tag{font-size:14px;padding:7px 11px}
+.arrivo .banner .dove{font-size:clamp(17px,4.6vw,20px);font-weight:700;margin-top:4px}
+.arrivo .banner .artisti{display:grid;margin-top:16px;padding-top:12px;border-top:2px solid #000}
+.arrivo .banner .artisti b{font:400 clamp(30px,8.4vw,42px)/1.04 var(--display);text-transform:uppercase}
+.arrivo .banner .ospite{font-size:15px;margin-top:12px}
+.arrivo .banner .vai{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;background:#000;color:#fff;text-decoration:none;font:700 14px/1 var(--body)}
+@media(min-width:760px){.arrivo .banner .artisti b{font-size:clamp(30px,3.2vw,42px)}}
