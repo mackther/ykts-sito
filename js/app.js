@@ -62,7 +62,7 @@ const USCITE = [
    annunciato:false mostra solo la data della prima; con true compaiono tutte.
    modalita e iscrizione: scrivile tra le virgolette quando sono decise. */
 /* CLASSIFICA del campionato GeenoCypher: nome e punti. Si aggiorna a mano dopo ogni edizione. Per nasconderla: const CLASSIFICA = null; */
-const CLASSIFICA = { aggiornata:"2026-12-29", punti:[["Jness",9],["Slender",5],["Coma",5],["Big Lello",5],["Triste Vendetta",3],["Kim",2],["Strange",2],["Pinoski",1],["Obbo",1],["Direttore",1],["Zerosaints",1]] };
+const CLASSIFICA = { aggiornata:"2026-12-30", punti:[["Jness",9],["Coma",6],["Slender",5],["Big Lello",5],["Triste Vendetta",3],["Haine",3],["Kim",2],["Strange",2],["Snow",2],["Pinoski",1],["Obbo",1],["Direttore",1],["Zerosaints",1],["Fax",1]] };
 const CYPHER = {
   giorno:"Giovedì", ora:"20:30", luogo:"Colibrì, Fasano",
   programma:"Dicembre", frase:"5 edizioni, un solo campionato", annunciato:true,
@@ -603,7 +603,7 @@ const classificaHtml = () => { if(!CLASSIFICA) return '';
   const l = [...CLASSIFICA.punti].sort((a,b) => b[1]-a[1]); let pos = 0;
   return `<div class="class"><h4>Classifica</h4>${l.map(([n,p],i) => { if(i===0 || p<l[i-1][1]) pos = i+1; return `<div class="pt${pos===1?' primo':''}"><b>${pos}</b><strong>${n}</strong><span><em>${p}</em> ${p===1?'punto':'punti'}</span></div>`; }).join('')}<small>Aggiornata ${(g => (/^(8|11|18)\b/.test(g) ? 'all’' : 'al ') + g)(giornoDi(CLASSIFICA.aggiornata,{day:'numeric',month:'long'}))}</small></div>`; };
 $('#cal').innerHTML = prossima<0
-  ? `<h3>Programma</h3><p>le prossime date stanno arrivando</p>`
+  ? `<h3>Programma</h3><p>le prossime date stanno arrivando</p>${classificaHtml()}`
   : `<h3>${CYPHER.programma}</h3>${CYPHER.frase?`<p>${CYPHER.frase}</p>`:''}<ol>${CYPHER.edizioni.map((e,i) => {
       if(!visibile(i)) return '';
       const stato = i===prossima ? 'next' : (i<prossima ? 'past' : '');
