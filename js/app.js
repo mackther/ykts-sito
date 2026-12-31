@@ -270,7 +270,7 @@ document.addEventListener('visibilitychange', auto);
 const viewer = $('#viewer'), vtrack = $('#vtrack');
 let opener = null, pushed = false, vlist = [], posto = 0;
 /* a tutto schermo si carica la versione grande, solo per la foto aperta e quelle accanto */
-const HD = new Set(["crew-milano", "crew-palco", "crew-parco", "crew-villa", "ev-kambusa-1", "ev-kambusa-2", "ev-kambusa-3", "ev-kambusa-4", "ev-kambusa-5", "ev-kambusa-6", "ev-monopoli-1", "ev-monopoli-2", "ev-monopoli-3", "ev-monopoli-4", "ev-monopoli-5", "ev-monopoli-6", "ev-putignano-1", "ev-putignano-2", "ev-putignano-3", "ev-putignano-4", "ev-putignano-5", "ev-villa-1", "ev-villa-2", "ev-villa-3", "ev-villa-4", "ev-villa-5", "ev-villa-6", "m-anti-dj", "m-ragna-a", "m-ragna-b", "m-ragna-d", "m-ykts-fronte", "m-ykts-mare", "m-ykts-retro", "m-ykts-seduto"]);
+const HD = new Set(["felpe-1", "felpe-2", "felpe-3", "felpe-4", "felpe-5", "felpe-6", "crew-milano", "crew-palco", "crew-parco", "crew-villa", "ev-kambusa-1", "ev-kambusa-2", "ev-kambusa-3", "ev-kambusa-4", "ev-kambusa-5", "ev-kambusa-6", "ev-monopoli-1", "ev-monopoli-2", "ev-monopoli-3", "ev-monopoli-4", "ev-monopoli-5", "ev-monopoli-6", "ev-putignano-1", "ev-putignano-2", "ev-putignano-3", "ev-putignano-4", "ev-putignano-5", "ev-villa-1", "ev-villa-2", "ev-villa-3", "ev-villa-4", "ev-villa-5", "ev-villa-6", "m-anti-dj", "m-ragna-a", "m-ragna-b", "m-ragna-d", "m-ykts-fronte", "m-ykts-mare", "m-ykts-retro", "m-ykts-seduto"]);
 const vload = n => [n-1,n,n+1].forEach(i => { const im = vtrack.children[i] && vtrack.children[i].firstElementChild; if(im && !im.getAttribute('src')) im.src = im.dataset.src; });
 const vmark = () => { const n = Math.round(vtrack.scrollLeft/(vtrack.clientWidth||1)); vload(n); $('#vcount').textContent = vlist.length>1 ? `${n+1} / ${vlist.length}` : ''; };
 function vfill(list, start=0){
@@ -337,6 +337,21 @@ DROPS.forEach(drop => {
     g.appendChild(b);
   }));
   if(!fine) $('#drops').appendChild(d);
+});
+/* felpe GeenoCypher: foto dello shooting, si aprono a tutto schermo */
+const FELPE = [
+  ["felpe-1","Il gruppo con le felpe GeenoCypher, al centro la grigia"],
+  ["felpe-2","Il retro della felpa nera, con la grigia dietro"],
+  ["felpe-3","Il logo sul petto della felpa grigia, da vicino"],
+  ["felpe-4","La felpa grigia con il cappuccio, cielo azzurro"],
+  ["felpe-5","La felpa nera di spalle e la grigia, davanti al muro"],
+  ["felpe-6","Il gruppo visto dall'alto, ripreso con il drone"]
+];
+if($('#felpe')) FELPE.forEach(([f,alt],i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tile';
+  b.innerHTML = `<img src="img/${f}.webp" alt="${alt}" loading="lazy" decoding="async">`;
+  b.onclick = () => vopen(FELPE, i, box => { box.innerHTML = `<h3>Felpe GeenoCypher</h3><p>Nera e grigia.</p>`; });
+  $('#felpe').appendChild(b);
 });
 /* archivio merch: una copertina per drop, si apre con le foto */
 const vecchi = document.createElement('div'); vecchi.className = 'vecchi'; $('#archivio').appendChild(vecchi);
@@ -629,7 +644,7 @@ const NOVITA = [
   { tipo:'live' },
   { tipo:'cypher' },
   { tipo:'uscita' },
-  { tag:'In arrivo', titolo:'Felpe a dicembre', testo:'Si prende solo dal vivo.', link:'merch', colore:'red' }
+  { tag:'Merch', titolo:'Felpe GeenoCypher', testo:'Nera e grigia. Si prende solo dal vivo.', link:'merch', img:'felpe-1', pos:'50% 45%' }
 ];
 {
   const dEsteso = iso => giornoDi(iso,{weekday:'long',day:'numeric',month:'long'});
